@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Web development revision notes</title>
+<meta name="claude:search" content="Exam revision notes for web development students, covering CSS3 and responsive layout, JavaScript programming, and asynchronous JavaScript and deployment. A menu on the left lists every topic; choosing one opens its points and code examples on the right. Includes box model, Flexbox and Grid demos with live code, comparison tables and practice questions with hidden answers. A study guide or cheat sheet.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Roboto+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#101216,#f1f3f6);--soft:light-dark(#f2f2f0,#1a1f27);--line:light-dark(#cfcfcb,#39414d);--com:light-dark(#5b6470,#9aa5b4);--blue:#0a5cff;--amber:#ffb400;--red:#d81f18;--green:#00a05a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0,"clig" 0}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100% - 1240px)/2),4vw)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:24px;margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}ul,ol{margin:0 0 14px;padding-left:20px}li{margin:5px 0}
+code,pre{font-family:"Roboto Mono",ui-monospace,monospace;font-size:14px}code{overflow-wrap:anywhere;font-weight:600}
+pre{margin:0 0 14px;padding:16px;background:var(--soft);overflow-x:auto;line-height:1.6}pre code{font-weight:400;overflow-wrap:break-word;white-space:pre-wrap}pre i{color:var(--com);font-style:normal}
+.scroll{overflow-x:auto;margin-bottom:14px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:8px 10px 8px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 14px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+@media(max-width:600px){table{font-size:14px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.bm{color:#101216;font-weight:600;font-size:14px;line-height:1.3}
+.bm div{padding:6px 26px 30px;transition:padding .3s}.bm .m{background:var(--amber)}.bm .b{background:#101216;color:#fff;padding:6px 14px 18px}.bm .p{background:#5fd39d;color:#101216}.bm .c{background:var(--blue);color:#fff;padding:26px 8px;text-align:center}.bm .c b{display:block;font-size:26px;font-weight:800}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;align-items:start}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;background:#101216;color:#fff;padding-bottom:24px}
+.top{padding:22px 18px 6px}h1{font-size:24px}#menu{display:none}
+#list h2{font-size:15px;padding:16px 18px 6px;color:#fff}#list h2::before{content:"";display:inline-block;width:11px;height:11px;margin-right:8px;background:var(--c)}
+#list a{display:block;color:#dfe3ea;text-decoration:none;padding:8px 18px 8px 37px;font-size:15px;line-height:1.35}#list a:hover{background:#262b34;color:#fff}
+#list a[aria-current]{background:var(--c);color:var(--t);font-weight:800}
+main{min-height:100vh}[hidden]{display:none!important}
+.pn{display:flex;justify-content:space-between;gap:10px;padding:0 max(16px,3vw) 40px}.pn button{text-align:left}
+@media(max-width:860px){.app{grid-template-columns:210px minmax(0,1fr)}#list a{padding:8px 12px 8px 16px;font-size:14px}#list h2{padding-inline:12px}.top{padding-inline:12px}h1{font-size:20px}}
+@media(max-width:560px){.app{grid-template-columns:minmax(0,1fr)}aside{height:auto;max-height:100vh;z-index:2;padding:0}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px}h1{font-size:17px}#menu{display:block;flex:none}#list{display:none;padding-bottom:16px}#list.open{display:block}#list a{padding:11px 16px;font-size:16px}}
+</style>
+<div class="app"><aside id="side"><div class="top"><h1>Web development revision notes</h1><button id="menu" aria-expanded="false" aria-controls="list">All topics</button></div><nav id="list" aria-label="Topics"></nav></aside>
+
+<style>
+.band{padding-inline:max(16px,3vw)}.u{padding-block:16px}.u h2{font-size:20px}.u p{display:none}article>h3{font-size:clamp(28px,4vw,40px);margin-bottom:18px}
+#css .u{background:var(--blue);color:#fff}#js .u{background:var(--amber);color:#101216}#async .u{background:var(--red);color:#fff}#compare .u,#practice .u{background:#101216;color:#fff}
+article{border:0!important;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:0 clamp(20px,2.5vw,40px);padding-block:32px;border-bottom:1px solid var(--line)}article:last-child{border:0}article>h3{grid-column:1/-1}article>div{margin-bottom:10px}
+.topics{padding-block:8px}
+@media(max-width:1180px){article{grid-template-columns:minmax(0,1fr)}}
+.fx{height:260px;background:var(--soft);padding:0;margin-bottom:10px;overflow:auto}.fx span{background:var(--blue);color:#fff;font-weight:800;padding:8px 14px;min-width:44px;text-align:center;border:1px solid var(--bg)}.fx span:nth-child(2){background:var(--amber);color:#101216;font-size:26px}
+article>.lab{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:18px;margin:8px 0 24px}h4{font-size:22px;line-height:1.2;margin:0 0 14px}.labg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}.see{position:sticky;top:12px}.fn{min-height:3.1em;margin:0 0 10px}.fc mark{background:var(--amber);color:#101216}.fp h5{font-size:17px;margin:14px 0 8px}.fp h5:first-child{margin-top:0}
+@media(max-width:960px){.labg{display:flex;flex-direction:column;align-items:stretch;gap:10px}.see{display:contents}.fx{order:1;height:180px;margin:0}.fn{order:2;margin:0}.fp{order:3;height:235px;overflow-y:auto;border:2px solid var(--line);padding:10px 12px}.see pre{order:4;margin:0}.see .ctl{order:5;margin:0}.fx,.fp,.see pre{flex:none}}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;align-items:center}.pick b{flex:0 0 100%;font-size:14px}.pick button{padding:0 10px;font-size:14px}
+.tr{background:var(--blue);color:#fff;border:0;transition:background .3s ease,transform .3s ease}.tr:hover,.tr:focus{background:#00784a;transform:translateX(12px)}
+</style>
+<main>
+<section id="css"><div class="band u"><h2>Unit III: CSS3 and responsive layout</h2><p>Style the page, lay it out, and make it fit every screen.</p></div>
+<div class="band topics">
+
+<article><h3>Selectors</h3><div><p>A selector chooses which HTML elements a rule applies to.</p>
+<div class="scroll"><table><tr><th>Selector</th><th>Selects</th></tr>
+<tr><td><code>*</code></td><td>Every element</td></tr><tr><td><code>p</code></td><td>All paragraphs (element)</td></tr><tr><td><code>.card</code></td><td>Elements with class card</td></tr><tr><td><code>#header</code></td><td>The element with that id</td></tr><tr><td><code>h1, h2</code></td><td>Both (group)</td></tr><tr><td><code>div p</code></td><td>p at any depth inside div (descendant)</td></tr><tr><td><code>div &gt; p</code></td><td>p directly inside div (child)</td></tr><tr><td><code>h1 + p</code></td><td>p immediately after h1 (adjacent sibling)</td></tr><tr><td><code>h1 ~ p</code></td><td>All sibling p after h1 (general sibling)</td></tr><tr><td><code>[type="text"]</code></td><td>Elements with that attribute value</td></tr></table></div></div>
+<div><pre><code>/* pseudo-class: a state or position */
+a:hover            { color: red; }
+li:nth-child(even) { background: #eee; }
+input:focus        { border-color: blue; }
+
+/* pseudo-element: a part of an element */
+p::first-line { font-weight: bold; }
+h2::before    { content: "→ "; }</code></pre><p><strong>Remember:</strong> pseudo-class has one colon, pseudo-element has two.</p></div><div><p><strong>More pseudo-classes</strong></p><div class="scroll"><table><tr><th>Selector</th><th>Selects</th></tr><tr><td><code>:first-child</code>, <code>:last-child</code></td><td>First, last child of its parent</td></tr><tr><td><code>:nth-child(3n)</code></td><td>Every third child</td></tr><tr><td><code>:not(.x)</code></td><td>Elements without class x</td></tr><tr><td><code>:checked</code></td><td>Ticked checkbox or radio</td></tr><tr><td><code>:disabled</code>, <code>:required</code></td><td>Form fields in that state</td></tr></table></div></div><div><pre><code>li:first-child  { font-weight: bold; }
+li:last-child   { border-bottom: none; }
+p:not(.intro)   { color: gray; }
+
+/* style the label after a ticked box */
+input:checked + label { color: green; }
+input:required  { border-color: red; }</code></pre></div></article>
+
+<article><h3>Specificity and the cascade</h3><div><p>The cascade decides which rule wins when several set the same property. For normal author styles, check in this order:</p>
+<ol><li><strong>Importance:</strong> <code>!important</code> beats normal rules.</li><li><strong>Specificity:</strong> the more specific selector wins. Inline styles beat all normal selectors.</li><li><strong>Source order:</strong> if still tied, the later rule wins.</li></ol>
+<p><strong>Inheritance:</strong> text properties such as <code>color</code> and <code>font-family</code> pass from parent to child. <code>margin</code>, <code>padding</code> and <code>border</code> do not.</p></div>
+<div><div class="scroll"><table><tr><th>Selector</th><th>ID</th><th>Class</th><th>Element</th></tr><tr><td><code>p</code></td><td>0</td><td>0</td><td>1</td></tr><tr><td><code>.note</code></td><td>0</td><td>1</td><td>0</td></tr><tr><td><code>p.note</code></td><td>0</td><td>1</td><td>1</td></tr><tr><td><code>#main p.note</code></td><td>1</td><td>1</td><td>1</td></tr></table></div><p>Attributes and pseudo-classes count as classes. Pseudo-elements count as elements. Compare from left to right.</p>
+<pre><code>/* &lt;p id="intro" class="note"&gt; */
+p      { color: black; }  /* 0,0,1 */
+.note  { color: blue; }   /* 0,1,0 */
+#intro { color: red; }    /* 1,0,0 wins */</code></pre></div></article>
+
+<article><h3>Box model</h3><div><p>Every element is a box. From inside to outside: <strong>content, padding, border, margin</strong>.</p><ul><li><strong>Padding</strong> is space inside the border and shows the background.</li><li><strong>Margin</strong> is space outside the border and is transparent.</li><li>Shorthand order: top, right, bottom, left.</li><li><strong>Margin collapse:</strong> vertical margins of adjacent blocks combine and the larger is used. 20px and 30px give a 30px gap.</li></ul><p>Switch the setting and see how the content width changes:</p><div class="bm"><div class="m">margin 10px<div class="b">border 5px<div class="p">padding 20px<div class="c">content<b id="cw">200px</b></div></div></div></div></div>
+<div class="ctl" id="bs"><button aria-pressed="true" data-v="content-box">content-box</button><button aria-pressed="false" data-v="border-box">border-box</button></div>
+<div id="bt" aria-live="polite">width: 200px sets the content only. Visible width = 200 + 40 + 10 = 250px.</div></div>
+<div><pre><code>.box {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid black;
+  margin: 10px;
+}
+/* content-box: 200 + 2×20 + 2×5 = 250px
+   border-box:  200px, content is 150px  */
+
+* { box-sizing: border-box; }  /* common reset */
+
+margin: 10px 20px 30px 40px;   /* T R B L */
+margin: 10px 20px;   /* top-bottom, left-right */
+margin: 0 auto;      /* centre a block that has a width */</code></pre></div></article>
+<article><h3>Display: block, inline, inline-block</h3><div><p>The <code>display</code> property decides how a box behaves in the page flow.</p><div class="scroll"><table><tr><th></th><th>block</th><th>inline</th><th>inline-block</th></tr><tr><td>New line</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Width and height work</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td>Examples</td><td>div, p, h1</td><td>span, a, strong</td><td>button</td></tr></table></div><ul><li>For inline elements, top and bottom margin has no effect. Vertical padding does not push other lines away.</li><li><code>display: none</code> removes the box and its space.</li><li><code>visibility: hidden</code> hides the box but keeps its space.</li></ul><p><strong>Border and outline</strong></p><ul><li>Border is part of the box model and takes space.</li><li>Outline is drawn outside the border and takes no space, so the layout does not move. It is used for keyboard focus.</li></ul></div><div><pre><code>span { width: 200px; }          /* ignored: inline */
+
+.tag {
+  display: inline-block;        /* now size works */
+  width: 100px;
+  padding: 8px;
+}
+.menu li { display: inline-block; }
+
+.gone   { display: none; }
+.unseen { visibility: hidden; }
+
+button:focus {
+  outline: 3px solid orange;    /* no layout shift */
+  outline-offset: 2px;
+}</code></pre></div></article>
+<article><h3>Position and z-index</h3><div><div class="scroll"><table><tr><th>Value</th><th>Positioned relative to</th></tr><tr><td><code>static</code></td><td>Normal flow (default)</td></tr><tr><td><code>relative</code></td><td>Its own normal place; the space is kept</td></tr><tr><td><code>absolute</code></td><td>Nearest positioned ancestor; removed from flow</td></tr><tr><td><code>fixed</code></td><td>The viewport; stays while scrolling</td></tr><tr><td><code>sticky</code></td><td>Normal flow, then sticks at a scroll offset</td></tr></table></div><ul><li><code>top</code>, <code>right</code>, <code>bottom</code> and <code>left</code> do not work on <code>static</code> elements.</li><li><code>z-index</code> decides which overlapping box is in front. The higher value is on top. It works on positioned elements and on flex or grid items.</li></ul></div><div><pre><code>/* badge on the corner of a card */
+.card  { position: relative; }
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+}
+
+.navbar { position: sticky; top: 0; }
+
+.chat-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}</code></pre></div></article>
+
+<article><h3>Units</h3><div><div class="scroll"><table><tr><th>Unit</th><th>Relative to</th></tr><tr><td><code>px</code></td><td>Absolute (fixed)</td></tr><tr><td><code>%</code></td><td>Usually the parent's size</td></tr><tr><td><code>em</code></td><td>The element's own font size; for <code>font-size</code>, the parent's</td></tr><tr><td><code>rem</code></td><td>The root (<code>html</code>) font size</td></tr><tr><td><code>vw</code>, <code>vh</code></td><td>1% of viewport width, height</td></tr><tr><td><code>fr</code></td><td>A share of free space in a Grid</td></tr></table></div></div>
+<div><pre><code>html  { font-size: 16px; }
+h1    { font-size: 2rem; }   /* 2 × 16 = 32px */
+.card { font-size: 20px;
+        padding: 1.5em; }    /* 1.5 × 20 = 30px */
+.half { width: 50%; }
+.full { height: 100vh; }     /* full screen height */</code></pre></div></article>
+<article><h3>CSS variables</h3><div><p>Also called <strong>custom properties</strong>. They store a value once so it can be reused everywhere.</p><ul><li>The name starts with two hyphens: <code>--main</code>.</li><li>Read the value with <code>var(--main)</code>.</li><li>Define global variables in <code>:root</code>.</li><li>A second value is the fallback: <code>var(--main, blue)</code>.</li><li>They inherit, so a child section can override them. This makes themes easy.</li></ul></div><div><pre><code>:root {
+  --main: #0a5cff;
+  --gap: 16px;
+}
+.btn  { background: var(--main); }
+.card { padding: var(--gap); }
+
+/* dark theme: change the variable only */
+.dark { --main: #7fb0ff; }</code></pre></div></article>
+
+<article><h3>Colours, backgrounds and typography</h3><div><ul><li>Colours: name, hex, <code>rgb()</code>, <code>rgba()</code> with opacity, <code>hsl()</code> for hue, saturation, lightness.</li><li><code>background-size: cover</code> fills the box and may crop the image.</li><li><code>background-size: contain</code> shows the whole image and may leave gaps.</li><li><code>font-family</code> takes a list. The browser uses the first available font, so end with a generic such as <code>sans-serif</code>.</li><li><code>font-weight</code>: 400 is normal, 700 is bold.</li><li><code>line-height: 1.5</code> gives comfortable reading.</li></ul></div>
+<div><pre><code>color: red;
+color: #ff0000;
+color: rgba(255, 0, 0, 0.5);   /* 50% opacity */
+color: hsl(0, 100%, 50%);
+
+.hero {
+  background-image: url("banner.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.btn { background: linear-gradient(to right, blue, purple); }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+}</code></pre></div><div><p><strong>More background properties</strong></p><ul><li><code>background-attachment: fixed</code> keeps the image still while the page scrolls.</li><li><code>radial-gradient()</code> spreads out from a centre point.</li><li>In the shorthand, size comes after position with a slash.</li></ul><p><strong>More text properties</strong></p><ul><li><code>text-transform</code>: uppercase, lowercase, capitalize</li><li><code>text-decoration</code>: none, underline, line-through</li><li><code>letter-spacing</code> and <code>word-spacing</code> set the gaps</li></ul><p><strong>Web fonts</strong></p><ul><li>Google Fonts: add a <code>&lt;link&gt;</code>, then use the font name.</li><li><code>@font-face</code> loads your own font file.</li></ul></div><div><pre><code>.hero { background: #222 url("bg.jpg") no-repeat center / cover fixed; }
+.sun  { background: radial-gradient(circle, yellow, orange); }
+
+h1 { text-transform: uppercase; letter-spacing: 2px; }
+a  { text-decoration: none; }
+
+@font-face {
+  font-family: "MyFont";
+  src: url("myfont.woff2") format("woff2");
+}
+body { font-family: "MyFont", sans-serif; }</code></pre><pre><code>&lt;!-- Google Fonts, in the head --&gt;
+&lt;link rel="stylesheet"
+ href="https://fonts.googleapis.com/css2?family=Poppins&amp;display=swap"&gt;</code></pre></div></article>
+
+<article><h3>Flexbox</h3><div><p>Flexbox lays items out in <strong>one dimension</strong>: a row or a column.</p><ul><li><code>justify-content</code> aligns along the main axis.</li><li><code>align-items</code> aligns along the cross axis.</li><li><code>flex-direction: column</code> swaps the two axes.</li><li><code>flex-wrap: wrap</code> lets items move to a new line.</li><li>Item properties: <code>flex-grow</code>, <code>flex-shrink</code>, <code>flex-basis</code>, <code>align-self</code>, <code>order</code>.</li></ul>
+</div>
+<div><pre><code>/* centre a box both ways */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+/* equal columns */
+.item { flex: 1; }</code></pre></div><div class="lab" id="flab"><h4>Try it: press any option and see its code</h4><div class="labg"><div class="see"><div class="fx"></div><p class="fn" aria-live="polite"></p><pre><code class="fc"></code></pre><div class="ctl"><button class="fcopy">Copy code</button><button class="freset">Reset</button></div></div><div class="fp"></div></div></div><div><p><strong>The flex shorthand:</strong> <code>flex: grow shrink basis</code></p><div class="scroll"><table><tr><th>Shorthand</th><th>Means</th></tr><tr><td><code>flex: 1</code></td><td><code>1 1 0%</code>: share the space equally</td></tr><tr><td><code>flex: auto</code></td><td><code>1 1 auto</code>: grow from own size</td></tr><tr><td><code>flex: none</code></td><td><code>0 0 auto</code>: fixed size</td></tr></table></div><ul><li>Default is <code>0 1 auto</code>: items shrink but do not grow.</li><li><code>align-content</code> spaces the <strong>lines</strong> when items wrap. <code>align-items</code> aligns items <strong>inside</strong> a line.</li></ul></div><div><pre><code>.side { flex: 0 0 200px; }  /* always 200px */
+.main { flex: 1; }          /* takes the rest */
+
+/* shares: 600px container, no gap */
+.a { flex: 1; }   /* 200px */
+.b { flex: 2; }   /* 400px */
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  height: 400px;
+  align-content: center;    /* group the lines */
+}
+.last { align-self: flex-end; order: 3; }</code></pre></div></article>
+
+<article><h3>CSS Grid</h3><div><p>Grid lays items out in <strong>two dimensions</strong>: rows and columns together.</p><ul><li><code>grid-template-columns</code> and <code>grid-template-rows</code> define the tracks.</li><li><code>repeat(3, 1fr)</code> means three equal columns.</li><li><code>grid-column: 1 / 3</code> runs from line 1 to line 3, so it covers 2 columns.</li><li><code>gap</code> sets the space between cells.</li><li><code>repeat(auto-fit, minmax(200px, 1fr))</code> is responsive without media queries.</li></ul></div>
+<div><pre><code>.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.featured { grid-column: 1 / 3; }
+
+/* page layout with named areas */
+.page {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  grid-template-areas:
+    "header header"
+    "side   main"
+    "footer footer";
+}
+header { grid-area: header; }
+aside  { grid-area: side; }
+main   { grid-area: main; }
+footer { grid-area: footer; }</code></pre></div><div class="lab" id="glab"><h4>Try it: press any option and see its code</h4><div class="labg"><div class="see"><div class="fx"></div><p class="fn" aria-live="polite"></p><pre><code class="fc"></code></pre><div class="ctl"><button class="fcopy">Copy code</button><button class="freset">Reset</button></div></div><div class="fp"></div></div></div><div><p><strong>Equal space: Flexbox and Grid</strong></p><div class="scroll"><table><tr><th>You want</th><th>Flexbox</th><th>Grid</th></tr><tr><td>Equal widths</td><td><code>flex: 1</code> on every item</td><td><code>repeat(3, 1fr)</code> on the container</td></tr><tr><td>Equal gaps, edges included</td><td><code>space-evenly</code></td><td><code>space-evenly</code> with fixed columns</td></tr><tr><td>Fixed gap between</td><td><code>gap: 20px</code></td><td><code>gap: 20px</code></td></tr></table></div><p>With <code>1fr</code> columns there is no free space left, so <code>justify-content</code> has no effect.</p></div><div><pre><code>/* Flexbox: 3 equal boxes */
+.container { display: flex; gap: 20px; }
+.item { flex: 1; }
+
+/* Grid: 3 equal boxes */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}</code></pre></div><div><p><strong>Rows, spanning and alignment</strong></p><ul><li><code>grid-row: 1 / 3</code> covers 2 rows.</li><li><code>span 2</code> covers 2 tracks from wherever the item starts.</li><li><code>justify-items</code> aligns items across (left to right) in their cells.</li><li><code>align-items</code> aligns items up and down in their cells.</li><li><code>place-items: center</code> sets both.</li></ul><p><strong>auto-fill and auto-fit</strong> differ when there is spare room:</p><ul><li><code>auto-fill</code> keeps the empty columns.</li><li><code>auto-fit</code> collapses them, so the items stretch.</li></ul></div><div><pre><code>.tall { grid-row: 1 / 3; }
+.big  { grid-column: span 2; grid-row: span 2; }
+
+.grid {
+  display: grid;
+  grid-template-rows: 100px auto;
+  justify-items: center;
+  align-items: start;
+}
+/* 2 items in a 1000px row, minimum 200px */
+/* auto-fill: 5 columns, 3 left empty */
+repeat(auto-fill, minmax(200px, 1fr))
+/* auto-fit: 2 items of 500px each */
+repeat(auto-fit, minmax(200px, 1fr))</code></pre></div></article>
+
+<article><h3>Transitions and animations</h3><div><p>A <strong>transition</strong> moves smoothly between two states and needs a trigger, such as hover.</p><p>An <strong>animation</strong> uses <code>@keyframes</code>, can have many steps, and can start by itself.</p><p>Shorthand orders:</p><ul><li>transition: property, duration, timing, delay</li><li>animation: name, duration, timing, iteration count, direction</li></ul><p><button class="tr">Hover or tap me: transition</button></p></div>
+<div><pre><code>.btn { background: blue; transition: background 0.3s ease; }
+.btn:hover { background: green; }
+
+@keyframes slide {
+  0%   { transform: translateX(0); }
+  50%  { transform: translateX(100px); }
+  100% { transform: translateX(0); }
+}
+.box { animation: slide 2s ease-in-out infinite; }</code></pre></div><div><p><strong>Transforms</strong> change how an element is drawn without moving others.</p><div class="scroll"><table><tr><th>Function</th><th>Effect</th></tr><tr><td><code>translate(x, y)</code></td><td>Move</td></tr><tr><td><code>rotate(45deg)</code></td><td>Turn</td></tr><tr><td><code>scale(1.2)</code></td><td>Resize</td></tr><tr><td><code>skew(10deg)</code></td><td>Slant</td></tr></table></div><p><strong>Timing functions</strong></p><ul><li><code>linear</code>: same speed throughout</li><li><code>ease</code>: slow start, fast, slow end (default)</li><li><code>ease-in</code>: slow start</li><li><code>ease-out</code>: slow end</li><li><code>ease-in-out</code>: slow start and end</li><li><code>steps(4)</code>: jumps in 4 steps</li></ul><p><strong>animation-fill-mode</strong></p><ul><li><code>forwards</code> keeps the last frame after the end.</li><li><code>backwards</code> applies the first frame during the delay.</li><li><code>both</code> does both.</li></ul></div><div><pre><code>.card { transition: transform 0.3s ease-out; }
+.card:hover { transform: scale(1.05) rotate(2deg); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.title {
+  animation-name: fadeIn;
+  animation-duration: 1s;
+  animation-delay: 0.5s;
+  animation-fill-mode: both;
+}
+
+/* loading spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.loader { animation: spin 1s linear infinite; }</code></pre></div></article>
+
+<article><h3>Media queries and mobile-first design</h3><div><p><strong>Responsive design</strong> makes one page work on all screens using fluid layouts, flexible images and media queries.</p><p><strong>Mobile-first:</strong> write small-screen styles first, then add <code>min-width</code> queries for larger screens. Desktop-first does the reverse with <code>max-width</code>.</p><p>The viewport tag is required. Without it, phones draw the page at desktop width and shrink it.</p></div>
+<div><pre><code>&lt;meta name="viewport"
+  content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+<pre><code>.grid { display: grid; grid-template-columns: 1fr; }  /* mobile */
+
+@media (min-width: 768px) {    /* tablet */
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {   /* desktop */
+  .grid { grid-template-columns: repeat(4, 1fr); }
+}
+img { max-width: 100%; height: auto; }</code></pre></div><div><p><strong>Other media queries</strong></p><ul><li><code>orientation: landscape</code> or <code>portrait</code></li><li><code>print</code> for the printed page</li><li><code>prefers-color-scheme: dark</code> for dark mode</li><li>Join conditions with <code>and</code>. A comma means or.</li></ul><p><strong>Responsive images</strong></p><ul><li><code>srcset</code> lists the same image in several sizes and the browser picks one.</li><li><code>&lt;picture&gt;</code> lets you give a different image for each screen.</li></ul><p><strong>Fluid sizes:</strong> <code>clamp(min, preferred, max)</code> grows with the screen but stays between two limits.</p></div><div><pre><code>@media (orientation: landscape) { .menu { display: flex; } }
+@media (min-width: 600px) and (max-width: 900px) { /* ... */ }
+@media print { nav, button { display: none; } }
+
+h1 { font-size: clamp(1.5rem, 5vw, 3rem); }</code></pre><pre><code>&lt;img src="small.jpg" alt="Campus"
+  srcset="small.jpg 480w, large.jpg 1200w"
+  sizes="(max-width: 600px) 100vw, 50vw"&gt;
+
+&lt;picture&gt;
+  &lt;source media="(min-width: 800px)" srcset="wide.jpg"&gt;
+  &lt;img src="square.jpg" alt="Campus"&gt;
+&lt;/picture&gt;</code></pre></div></article>
+</div></section>
+
+<section id="js"><div class="band u"><h2>Unit IV: JavaScript programming</h2><p>Work with data, then use it to change the page.</p></div>
+<div class="band topics">
+
+<article><h3>Variables</h3><div><div class="scroll"><table><tr><th></th><th>var</th><th>let</th><th>const</th></tr><tr><td>Scope</td><td>Function</td><td>Block</td><td>Block</td></tr><tr><td>Reassign</td><td>Yes</td><td>Yes</td><td>No</td></tr><tr><td>Redeclare</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Before declaration</td><td>undefined</td><td>Error</td><td>Error</td></tr></table></div><p>Use <code>const</code> by default and <code>let</code> when the value must change. A <code>const</code> array or object can still have its contents changed.</p></div>
+<div><pre><code>let age = 20;
+age = 21;              // allowed
+
+const PI = 3.14;
+// PI = 3;             // TypeError
+
+const nums = [1, 2];
+nums.push(3);          // allowed: [1, 2, 3]
+
+{ let x = 5; }
+// console.log(x);     // ReferenceError</code></pre></div></article>
+<article><h3>Hoisting and the temporal dead zone</h3><div><p><strong>Hoisting:</strong> JavaScript registers declarations before it runs the code.</p><div class="scroll"><table><tr><th>Declared with</th><th>Used before its line</th></tr><tr><td><code>var</code></td><td>undefined</td></tr><tr><td><code>let</code>, <code>const</code></td><td>ReferenceError</td></tr><tr><td>function declaration</td><td>Works fully</td></tr><tr><td>function in a <code>const</code></td><td>ReferenceError</td></tr></table></div><ul><li>Only the declaration is hoisted, not the value.</li><li><strong>Temporal dead zone (TDZ):</strong> the time from the start of the block to the line that declares a <code>let</code> or <code>const</code>. Using the variable there gives an error.</li></ul></div><div><pre><code>console.log(a);   // undefined
+var a = 5;
+
+// console.log(b);   ReferenceError (TDZ)
+let b = 5;
+
+hello();          // "Hello"
+function hello() { console.log("Hello"); }
+
+// bye();            ReferenceError
+const bye = () =&gt; console.log("Bye");</code></pre></div></article>
+
+<article><h3>Data types</h3><div><p><strong>Primitive (7):</strong> string, number, boolean, undefined, null, bigint, symbol.</p><p><strong>Reference:</strong> object, including arrays and functions.</p><ul><li><code>undefined</code>: declared but no value given.</li><li><code>null</code>: deliberately empty.</li><li>Primitives are copied by value. Objects are shared by reference.</li><li>Falsy values: <code>false</code>, <code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code> (also <code>-0</code> and <code>0n</code>). Everything else is truthy, including <code>[]</code> and <code>"0"</code>.</li></ul></div>
+<div><pre><code>typeof "hi"        // "string"
+typeof 10          // "number"
+typeof undefined   // "undefined"
+typeof null        // "object" (famous old bug)
+typeof []          // "object"
+Array.isArray([])  // true
+
+let a = { n: 1 };
+let b = a;         // same object
+b.n = 9;
+console.log(a.n);  // 9
+
+Number("5")        // 5
+String(5)          // "5"</code></pre></div></article>
+
+<article><h3>Operators</h3><div><ul><li><strong>Arithmetic:</strong> <code>+ - * / % **</code></li><li><strong>Assignment:</strong> <code>= += -= *=</code></li><li><strong>Equal:</strong> <code>==</code> value, <code>===</code> value and type</li><li><strong>Not equal:</strong> <code>!=</code> value, <code>!==</code> value or type</li><li><strong>Less / greater than:</strong> <code>&lt;</code> and <code>&gt;</code></li><li><strong>Less than or equal to:</strong> <code>&lt;=</code></li><li><strong>Greater than or equal to:</strong> <code>&gt;=</code></li><li><strong>AND:</strong> <code>&amp;&amp;</code> true only if both are true</li><li><strong>OR:</strong> <code>||</code> true if at least one is true</li><li><strong>NOT:</strong> <code>!</code> reverses the value, so <code>!true</code> is <code>false</code></li><li><strong>Ternary:</strong> <code>condition ? a : b</code></li><li><strong>Nullish:</strong> <code>??</code> gives the right side only for null or undefined</li><li><strong>Spread:</strong> <code>...</code> expands an array or object</li></ul><p><code>==</code> converts types before comparing. <code>===</code> checks value and type, so prefer it.</p></div>
+<div><pre><code>5 == "5"      // true
+5 === "5"     // false
+5 != "5"      // false
+5 !== "5"     // true
+5 &lt;= 5        // true
+4 &gt;= 5        // false
+!true         // false
+!(5 &gt; 3)      // false
+7 % 3         // 1
+2 ** 3        // 8
+"5" + 2       // "52"  (joins as text)
+"5" - 2       // 3     (converts to number)
+0 || 10       // 10
+0 ?? 10       // 0
+let i = 5;
+i++           // returns 5, then i is 6
+++i           // i is 7, returns 7</code></pre></div></article>
+
+<article><h3>Conditionals</h3><div><ul><li><code>if...else if...else</code> for ranges and complex tests.</li><li><code>switch</code> for comparing one value with fixed options. It uses <code>===</code>.</li><li>Without <code>break</code>, a switch falls through to the next case.</li></ul></div>
+<div><pre><code>let marks = 72;
+if (marks &gt;= 75)      console.log("Distinction");
+else if (marks &gt;= 40) console.log("Pass");   // prints
+else                  console.log("Fail");
+
+let result = marks &gt;= 40 ? "Pass" : "Fail";
+
+switch (day) {
+  case "Sat":
+  case "Sun": console.log("Holiday"); break;
+  default:    console.log("Working day");
+}</code></pre></div></article>
+
+<article><h3>Loops</h3><div><div class="scroll"><table><tr><th>Loop</th><th>Use when</th></tr><tr><td><code>for</code></td><td>You know the number of repeats</td></tr><tr><td><code>while</code></td><td>You repeat until a condition fails</td></tr><tr><td><code>do...while</code></td><td>The body must run at least once</td></tr><tr><td><code>for...of</code></td><td>You want the values of an array or string</td></tr><tr><td><code>for...in</code></td><td>You want the keys of an object</td></tr></table></div><p><code>break</code> exits the loop. <code>continue</code> skips to the next round.</p></div>
+<div><pre><code>for (let i = 1; i &lt;= 3; i++) console.log(i);  // 1 2 3
+
+let n = 3;
+while (n &gt; 0) { console.log(n); n--; }        // 3 2 1
+
+do { console.log("once"); } while (false);    // once
+
+for (const f of ["apple", "mango"]) console.log(f);
+
+const s = { name: "Asha", age: 20 };
+for (const key in s) console.log(key, s[key]);</code></pre></div></article>
+
+<article><h3>Functions</h3><div><ul><li><strong>Declaration</strong> is hoisted, so it can be called before it is written.</li><li><strong>Expression</strong> is stored in a variable and cannot be used before that line.</li><li><strong>Arrow function</strong> is short and has no <code>this</code> of its own.</li><li><strong>Default parameter</strong> is used when no argument is passed.</li><li><strong>Rest parameter</strong> <code>...nums</code> collects arguments into an array.</li><li><strong>Closure:</strong> an inner function remembers the variables of its outer function.</li></ul></div>
+<div><pre><code>function add(a, b) { return a + b; }        // declaration
+const sub = function (a, b) { return a - b; };  // expression
+const square = x =&gt; x * x;                  // arrow
+
+const greet = (name = "Guest") =&gt; `Hello ${name}`;
+greet();            // "Hello Guest"
+
+const sum = (...nums) =&gt; nums.reduce((t, n) =&gt; t + n, 0);
+sum(1, 2, 3);       // 6
+
+function counter() {          // closure
+  let c = 0;
+  return () =&gt; ++c;
+}
+const next = counter();
+next(); next();     // 1, then 2</code></pre></div><div><p><strong>Recursion:</strong> a function that calls itself. It needs a <strong>base case</strong> to stop; without one you get a stack overflow error.</p><p><strong>IIFE</strong> (immediately invoked function expression) runs as soon as it is defined. It keeps its variables private.</p><p><strong>Setting <code>this</code>:</strong></p><div class="scroll"><table><tr><th>Method</th><th>Arguments</th><th>Runs now?</th></tr><tr><td><code>call</code></td><td>One by one</td><td>Yes</td></tr><tr><td><code>apply</code></td><td>In an array</td><td>Yes</td></tr><tr><td><code>bind</code></td><td>One by one</td><td>No, returns a new function</td></tr></table></div></div><div><pre><code>function factorial(n) {
+  if (n &lt;= 1) return 1;          // base case
+  return n * factorial(n - 1);
+}
+factorial(5);     // 120
+
+(function () {
+  const secret = 42;
+  console.log("Runs once");
+})();
+
+function intro(city, state) {
+  return `${this.name}, ${city}, ${state}`;
+}
+const person = { name: "Ravi" };
+intro.call(person, "Pune", "MH");     // "Ravi, Pune, MH"
+intro.apply(person, ["Pune", "MH"]);  // same result
+const f = intro.bind(person, "Pune");
+f("MH");                              // same result</code></pre></div></article>
+
+<article><h3>Higher-order functions</h3><div><p>A higher-order function takes a function as an argument, or returns one.</p><div class="scroll"><table><tr><th>Method</th><th>Returns</th></tr><tr><td><code>map</code></td><td>New array, same length, each item changed</td></tr><tr><td><code>filter</code></td><td>New array of items that pass the test</td></tr><tr><td><code>reduce</code></td><td>One final value</td></tr><tr><td><code>forEach</code></td><td>undefined; just runs code</td></tr><tr><td><code>find</code></td><td>First matching item</td></tr><tr><td><code>some</code> / <code>every</code></td><td>true if any / all items pass</td></tr></table></div></div>
+<div><pre><code>const n = [1, 2, 3, 4];
+
+n.map(x =&gt; x * 2)             // [2, 4, 6, 8]
+n.filter(x =&gt; x % 2 === 0)    // [2, 4]
+n.reduce((sum, x) =&gt; sum + x, 0)  // 10
+n.find(x =&gt; x &gt; 2)            // 3
+n.some(x =&gt; x &gt; 3)            // true
+n.every(x =&gt; x &gt; 3)           // false
+
+// chaining: sum of squares of even numbers
+n.filter(x =&gt; x % 2 === 0)
+ .map(x =&gt; x * x)
+ .reduce((a, b) =&gt; a + b, 0)  // 4 + 16 = 20</code></pre></div></article>
+
+<article><h3>Arrays</h3><div><div class="scroll"><table><tr><th>Method</th><th>Does</th></tr><tr><td><code>push</code> / <code>pop</code></td><td>Add / remove at the end</td></tr><tr><td><code>unshift</code> / <code>shift</code></td><td>Add / remove at the start</td></tr><tr><td><code>slice(1, 3)</code></td><td>Copies items 1 and 2; original unchanged</td></tr><tr><td><code>splice(1, 2)</code></td><td>Removes 2 items from index 1; original changed</td></tr><tr><td><code>includes</code> / <code>indexOf</code></td><td>Checks for / finds position of a value</td></tr><tr><td><code>join</code></td><td>Array to string</td></tr></table></div></div>
+<div><pre><code>const a = [10, 20, 30, 40];
+a.length            // 4
+a.slice(1, 3)       // [20, 30], a is unchanged
+a.splice(1, 2)      // [20, 30], a is now [10, 40]
+
+[10, 9, 1].sort()                 // [1, 10, 9] as text!
+[10, 9, 1].sort((x, y) =&gt; x - y)  // [1, 9, 10]
+
+const [first, ...rest] = [1, 2, 3];
+// first = 1, rest = [2, 3]
+const copy = [...rest, 4];        // [2, 3, 4]</code></pre></div><div><p><strong>More methods</strong></p><div class="scroll"><table><tr><th>Method</th><th>Does</th></tr><tr><td><code>concat</code></td><td>Joins arrays into a new one</td></tr><tr><td><code>findIndex</code></td><td>Index of first match, or -1</td></tr><tr><td><code>flat</code></td><td>Removes one level of nesting</td></tr><tr><td><code>reverse</code></td><td>Reverses the original array</td></tr></table></div><p><strong>2D array:</strong> an array of arrays, used for tables and matrices. Read a value with <code>m[row][column]</code>.</p></div><div><pre><code>[1, 2].concat([3, 4])               // [1, 2, 3, 4]
+[5, 8, 12].findIndex(x =&gt; x &gt; 6)    // 1
+[1, [2, 3], [4]].flat()             // [1, 2, 3, 4]
+[1, 2, 3].reverse()                 // [3, 2, 1]
+
+const m = [
+  [1, 2, 3],
+  [4, 5, 6]
+];
+m[1][2]                             // 6
+for (const row of m) console.log(row.join(" "));
+// 1 2 3
+// 4 5 6</code></pre></div></article>
+
+<article><h3>Strings</h3><div><p>Strings are <strong>immutable</strong>: methods return a new string and leave the original as it was.</p><p>Template literals use backticks. They allow <code>${...}</code> values and several lines.</p></div>
+<div><pre><code>const s = "JavaScript";
+s.length                  // 10
+s.toUpperCase()           // "JAVASCRIPT"
+s.slice(0, 4)             // "Java"
+s.includes("Script")      // true
+s.indexOf("S")            // 4
+s.replace("Java", "Type") // "TypeScript"
+"  hi  ".trim()           // "hi"
+"a,b,c".split(",")        // ["a", "b", "c"]
+
+// reverse a string
+"abc".split("").reverse().join("")  // "cba"</code></pre></div><div><p><strong>More methods</strong></p><div class="scroll"><table><tr><th>Method</th><th>Does</th></tr><tr><td><code>charAt(i)</code></td><td>Character at index i</td></tr><tr><td><code>substring(a, b)</code></td><td>From a up to, not including, b</td></tr><tr><td><code>replaceAll</code></td><td>Replaces every match</td></tr><tr><td><code>startsWith</code>, <code>endsWith</code></td><td>true or false</td></tr><tr><td><code>repeat(n)</code></td><td>Repeats the string</td></tr><tr><td><code>padStart</code></td><td>Fills the front to a length</td></tr></table></div><p><strong>slice and substring:</strong> <code>slice</code> accepts negative numbers and counts from the end. <code>substring</code> treats negatives as 0.</p><p><code>replace</code> with a string changes only the first match.</p></div><div><pre><code>"hello".charAt(1)             // "e"
+"hello".substring(1, 4)       // "ell"
+"hello".slice(-3)             // "llo"
+"hello".substring(-3)         // "hello"
+"a-b-c".replace("-", " ")     // "a b-c"
+"a-b-c".replaceAll("-", " ")  // "a b c"
+"photo.png".endsWith(".png")  // true
+"ha".repeat(3)                // "hahaha"
+"7".padStart(2, "0")          // "07"</code></pre></div></article>
+
+<article><h3>Objects</h3><div><ul><li>An object stores key and value pairs.</li><li>Use dot access for known keys and brackets for keys held in a variable.</li><li>A function inside an object is a <strong>method</strong>. In a normal method, <code>this</code> is the object it is called on.</li><li><code>?.</code> (optional chaining) gives undefined instead of an error when a part is missing.</li></ul></div>
+<div><pre><code>const student = {
+  name: "Ravi",
+  marks: 85,
+  greet() { return `Hi, ${this.name}`; }
+};
+student.name            // "Ravi"
+student["marks"]        // 85
+student.city = "Pune";  // add
+delete student.city;    // remove
+student.greet()         // "Hi, Ravi"
+
+Object.keys(student)    // ["name", "marks", "greet"]
+const { name, marks } = student;           // destructuring
+const updated = { ...student, marks: 90 }; // copy + change
+student.address?.city   // undefined, no error</code></pre></div><div><p><strong>Reading an object as a list</strong></p><ul><li><code>Object.keys</code> gives the names.</li><li><code>Object.values</code> gives the values.</li><li><code>Object.entries</code> gives <code>[key, value]</code> pairs, good for looping.</li></ul><p><strong>Shallow and deep copy</strong></p><ul><li>Shallow copy (<code>{ ...obj }</code> or <code>Object.assign</code>) copies the top level only. Nested objects are still shared.</li><li>Deep copy (<code>structuredClone</code>) copies every level.</li><li><code>JSON.parse(JSON.stringify(obj))</code> also makes a deep copy, but loses functions and undefined and turns dates into text.</li></ul></div><div><pre><code>const marks = { maths: 80, physics: 70 };
+Object.values(marks)      // [80, 70]
+Object.entries(marks)     // [["maths", 80], ["physics", 70]]
+for (const [sub, m] of Object.entries(marks))
+  console.log(sub, m);
+
+const a = { n: 1, inner: { x: 1 } };
+const shallow = { ...a };
+const deep = structuredClone(a);
+a.inner.x = 99;
+shallow.inner.x           // 99  (shared)
+deep.inner.x              // 1   (separate)</code></pre></div></article>
+<article><h3>Map and Set</h3><div><p><strong>Set:</strong> a collection of unique values.</p><p><strong>Map:</strong> key and value pairs where a key can be any type.</p><div class="scroll"><table><tr><th></th><th>Object</th><th>Map</th></tr><tr><td>Key types</td><td>String or symbol</td><td>Any type</td></tr><tr><td>Size</td><td><code>Object.keys(o).length</code></td><td><code>m.size</code></td></tr><tr><td>Loop directly with for...of</td><td>No</td><td>Yes</td></tr></table></div></div><div><pre><code>const set = new Set([1, 2, 2, 3]);
+set.size            // 3
+set.has(2)          // true
+set.add(4);
+[...new Set([1, 1, 2])]    // [1, 2], removes duplicates
+
+const m = new Map();
+m.set("a", 1);
+m.set(100, "number key");
+m.get("a")          // 1
+m.size              // 2
+for (const [key, value] of m) console.log(key, value);</code></pre></div></article>
+<article><h3>Date and Math</h3><div><p><strong>Math</strong></p><div class="scroll"><table><tr><th>Method</th><th>Gives</th></tr><tr><td><code>round</code>, <code>floor</code>, <code>ceil</code></td><td>Nearest, down, up</td></tr><tr><td><code>max</code>, <code>min</code></td><td>Largest, smallest</td></tr><tr><td><code>sqrt</code>, <code>pow</code>, <code>abs</code></td><td>Root, power, positive value</td></tr><tr><td><code>random()</code></td><td>From 0 up to, not including, 1</td></tr></table></div><p><strong>Date</strong></p><ul><li><code>new Date()</code> is the current date and time.</li><li><code>getMonth()</code> starts at <strong>0</strong>, so January is 0 and December is 11.</li><li><code>getDay()</code> gives the weekday: Sunday is 0.</li><li><code>getDate()</code> gives the day of the month.</li></ul></div><div><pre><code>Math.round(4.6)        // 5
+Math.floor(4.6)        // 4
+Math.ceil(4.2)         // 5
+Math.max(3, 9, 5)      // 9
+Math.max(...[3, 9])    // 9
+
+// dice: random whole number from 1 to 6
+Math.floor(Math.random() * 6) + 1
+
+const d = new Date(2026, 0, 15);  // 15 January 2026
+d.getFullYear()        // 2026
+d.getMonth()           // 0
+d.getDate()            // 15
+d.getDay()             // 4 (Thursday)</code></pre></div></article>
+
+<article><h3>DOM selection and traversal</h3><div><p>The <strong>Document Object Model</strong> is the browser's tree of objects for an HTML page. JavaScript uses it to read and change the page.</p>
+<div class="scroll"><table><tr><th>Method</th><th>Returns</th></tr><tr><td><code>getElementById</code></td><td>One element or null</td></tr><tr><td><code>querySelector</code></td><td>First match or null</td></tr><tr><td><code>querySelectorAll</code></td><td>All matches (static NodeList)</td></tr><tr><td><code>getElementsByClassName</code></td><td>All matches (live HTMLCollection)</td></tr></table></div></div>
+<div><pre><code>document.getElementById("title");
+document.querySelector(".card");
+document.querySelectorAll("ul li")
+  .forEach(li =&gt; console.log(li.textContent));
+
+// traversal: move from one element to another
+const el = document.querySelector("#list");
+el.parentElement        // parent
+el.children             // child elements
+el.firstElementChild
+el.lastElementChild
+el.nextElementSibling
+el.previousElementSibling
+el.closest(".box")      // nearest matching ancestor or itself</code></pre></div><div><p><strong>The DOM tree:</strong> every tag, text and comment is a <strong>node</strong>. <code>document</code> is the root.</p><ul><li><code>children</code> gives elements only.</li><li><code>childNodes</code> gives all nodes, including text and spaces.</li><li>A NodeList from <code>querySelectorAll</code> has <code>forEach</code>. An HTMLCollection does not, so convert it with <code>Array.from</code>.</li></ul></div><div><pre><code>document
+└── html
+    ├── head
+    │   └── title
+    │       └── "My page"
+    └── body
+        ├── h1
+        │   └── "Welcome"
+        └── ul
+            ├── li
+            └── li</code></pre></div></article>
+
+<article><h3>DOM manipulation</h3><div><ul><li><code>textContent</code> sets plain text and is safe.</li><li><code>innerHTML</code> parses HTML. Never use it with user input, because of cross-site scripting (XSS).</li><li><code>classList</code>: <code>add</code>, <code>remove</code>, <code>toggle</code>, <code>contains</code>.</li><li><code>style</code> uses camelCase: <code>backgroundColor</code>.</li></ul></div>
+<div><pre><code>const h = document.querySelector("h1");
+h.textContent = "Welcome";
+h.style.color = "blue";
+h.classList.add("active");
+h.setAttribute("title", "Main heading");
+
+// create and add an element
+const li = document.createElement("li");
+li.textContent = "New item";
+document.querySelector("ul").append(li);
+
+li.remove();   // delete it</code></pre></div><div><p><strong>Placing elements</strong></p><div class="scroll"><table><tr><th>Method</th><th>Places it</th></tr><tr><td><code>append</code> / <code>prepend</code></td><td>Inside, at the end / start</td></tr><tr><td><code>before</code> / <code>after</code></td><td>Outside, before / after</td></tr><tr><td><code>replaceWith</code></td><td>In place of the element</td></tr><tr><td><code>insertBefore(new, ref)</code></td><td>Inside the parent, before ref</td></tr></table></div><p><strong>Attributes</strong></p><ul><li><code>getAttribute</code>, <code>setAttribute</code>, <code>removeAttribute</code>, <code>hasAttribute</code></li><li><code>data-*</code> attributes are read with <code>dataset</code>. <code>data-user-id</code> becomes <code>dataset.userId</code>.</li></ul></div><div><pre><code>const list = document.querySelector("ul");
+const item = document.createElement("li");
+item.textContent = "First";
+list.prepend(item);
+
+const h2 = document.createElement("h2");
+h2.textContent = "New heading";
+document.querySelector("h1").replaceWith(h2);
+
+const link = document.querySelector("a");
+link.getAttribute("href");
+link.removeAttribute("target");
+
+// &lt;button data-user-id="25"&gt;Open&lt;/button&gt;
+const b = document.querySelector("button");
+b.dataset.userId;            // "25" (a string)
+b.dataset.status = "done";   // adds data-status</code></pre></div></article>
+
+<article><h3>Events and event handling</h3><div><p>An event is something that happens on the page, such as <code>click</code>, <code>input</code>, <code>change</code>, <code>submit</code>, <code>keydown</code> or <code>DOMContentLoaded</code>.</p><ul><li><strong>Bubbling:</strong> the event travels from the target up to its ancestors (default).</li><li><strong>Capturing:</strong> it travels from the top down to the target. Pass <code>true</code> as the third argument.</li><li><strong>Delegation:</strong> one listener on a parent handles all its children, including ones added later.</li><li><code>event.target</code> is where it happened. <code>event.currentTarget</code> is where the listener is.</li><li><code>preventDefault()</code> stops the browser's default action. <code>stopPropagation()</code> stops further travel.</li></ul></div>
+<div><pre><code>const btn = document.querySelector("#btn");
+btn.addEventListener("click", () =&gt; alert("Clicked"));
+
+// form: stop page reload and validate
+form.addEventListener("submit", e =&gt; {
+  e.preventDefault();
+  if (nameInput.value.trim() === "")
+    msg.textContent = "Name is required";
+});
+
+// delegation
+document.querySelector("ul").addEventListener("click", e =&gt; {
+  if (e.target.matches("li"))
+    e.target.classList.toggle("done");
+});</code></pre></div><div><p><strong>Three ways to attach an event</strong></p><div class="scroll"><table><tr><th>Way</th><th>Note</th></tr><tr><td>Inline <code>onclick="..."</code></td><td>Mixes HTML and JS; avoid</td></tr><tr><td>Property <code>el.onclick = f</code></td><td>Only one handler</td></tr><tr><td><code>addEventListener</code></td><td>Many handlers; best</td></tr></table></div><p><strong>Removing:</strong> <code>removeEventListener</code> needs the same named function. An arrow function written in place cannot be removed.</p><p><strong>Common events</strong></p><ul><li>Mouse: click, dblclick, mouseenter, mouseleave, mousemove</li><li>Keyboard: keydown, keyup (read <code>e.key</code>)</li><li>Form: input, change, submit, focus, blur</li><li>Window: load, resize, scroll</li></ul></div><div><pre><code>function hi() { console.log("Hi"); }
+btn.addEventListener("click", hi);
+btn.removeEventListener("click", hi);
+btn.addEventListener("click", hi, { once: true });
+
+document.addEventListener("keydown", e =&gt; {
+  if (e.key === "Enter") console.log("Enter pressed");
+  if (e.ctrlKey &amp;&amp; e.key === "s") e.preventDefault();
+});
+box.addEventListener("mousemove", e =&gt;
+  console.log(e.clientX, e.clientY));</code></pre><pre><code>// child is inside parent; click the child
+parent.addEventListener("click",
+  () =&gt; console.log("parent capture"), true);
+parent.addEventListener("click",
+  () =&gt; console.log("parent bubble"));
+child.addEventListener("click",
+  () =&gt; console.log("child"));
+
+// parent capture
+// child
+// parent bubble</code></pre></div></article>
+</div></section>
+
+<section id="async"><div class="band u"><h2>Unit V: Asynchronous JavaScript and deployment</h2><p>Wait for data without freezing the page, then put the site online.</p></div>
+<div class="band topics">
+
+<article><h3>Synchronous and asynchronous code</h3><div><p>JavaScript runs one task at a time (single-threaded). Slow work such as timers and network requests is handed to the browser, and its callback runs later.</p><p><strong>Event loop order:</strong></p><ol><li>All synchronous code</li><li>Microtasks: promise callbacks</li><li>Macrotasks: <code>setTimeout</code>, events</li></ol></div>
+<div><pre><code>console.log("A");
+setTimeout(() =&gt; console.log("B"), 0);
+Promise.resolve().then(() =&gt; console.log("C"));
+console.log("D");
+
+// Output: A  D  C  B</code></pre><p>B is last even with a delay of 0, because timers wait for sync code and promises to finish.</p></div></article>
+
+<article><h3>Callbacks</h3><div><p>A callback is a function passed to another function to be called later.</p><p><strong>Callback hell:</strong> many nested callbacks make code hard to read and errors hard to handle. Promises solve this.</p></div>
+<div><pre><code>function getUser(id, callback) {
+  setTimeout(() =&gt; callback({ id, name: "Asha" }), 1000);
+}
+getUser(1, user =&gt; console.log(user.name));  // Asha
+
+// callback hell
+getUser(1, user =&gt; {
+  getOrders(user, orders =&gt; {
+    getDetails(orders[0], details =&gt; { /* ... */ });
+  });
+});</code></pre></div></article>
+
+<article><h3>Promises</h3><div><p>A promise is an object for a value that will arrive later. It has three states: <strong>pending</strong>, <strong>fulfilled</strong>, <strong>rejected</strong>. Once settled, it cannot change.</p><ul><li><code>.then()</code> runs on success.</li><li><code>.catch()</code> runs on failure.</li><li><code>.finally()</code> runs either way.</li><li><code>Promise.all</code> waits for all and fails if any one fails.</li><li><code>Promise.allSettled</code> waits for all and reports each result.</li><li><code>Promise.race</code> settles with the first to settle.</li></ul></div>
+<div><pre><code>const check = marks =&gt; new Promise((resolve, reject) =&gt; {
+  if (marks &gt;= 40) resolve("Pass");
+  else reject(new Error("Fail"));
+});
+
+check(65)
+  .then(result =&gt; console.log(result))      // Pass
+  .catch(err =&gt; console.log(err.message))
+  .finally(() =&gt; console.log("Done"));      // Done
+
+Promise.all([check(50), check(90)])
+  .then(list =&gt; console.log(list));  // ["Pass", "Pass"]</code></pre></div><div><p><strong>Chaining:</strong> what you return from one <code>.then()</code> goes to the next. If you return a promise, the next <code>.then()</code> waits for it. One <code>.catch()</code> at the end handles errors from every step.</p><div class="scroll"><table><tr><th>Method</th><th>Fulfils when</th><th>Rejects when</th></tr><tr><td><code>all</code></td><td>All fulfil</td><td>Any one rejects</td></tr><tr><td><code>allSettled</code></td><td>All settle</td><td>Never</td></tr><tr><td><code>race</code></td><td>First to settle fulfils</td><td>First to settle rejects</td></tr><tr><td><code>any</code></td><td>Any one fulfils</td><td>All reject</td></tr></table></div></div><div><pre><code>Promise.resolve(2)
+  .then(n =&gt; n * 5)          // 10
+  .then(n =&gt; n + 1)          // 11
+  .then(n =&gt; console.log(n)) // prints 11
+  .catch(err =&gt; console.log(err));
+
+const fail = Promise.reject(new Error("x"));
+const ok = Promise.resolve("ok");
+Promise.any([fail, ok])
+  .then(v =&gt; console.log(v));     // ok
+Promise.allSettled([fail, ok])
+  .then(r =&gt; console.log(r.map(x =&gt; x.status)));
+  // ["rejected", "fulfilled"]</code></pre></div></article>
+
+<article><h3>async / await</h3><div><ul><li>Cleaner way to write promise code.</li><li>An <code>async</code> function always returns a promise.</li><li><code>await</code> pauses that function until the promise settles. The rest of the page keeps running.</li><li>Use <code>await</code> inside an async function or at the top level of a module.</li><li>Handle errors with <code>try...catch</code>.</li></ul></div>
+<div><pre><code>const wait = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));
+
+async function run() {
+  try {
+    console.log("Start");
+    await wait(1000);
+    const result = await check(65);
+    console.log(result);        // Pass
+  } catch (err) {
+    console.log("Error:", err.message);
+  } finally {
+    console.log("Finished");
+  }
+}
+run();</code></pre></div><div><p><strong>One by one or in parallel</strong></p><ul><li>One by one: each <code>await</code> waits for the one before. Use this when a step needs the earlier result.</li><li>Parallel: start all together with <code>Promise.all</code>. Use this when the tasks are independent, because it is faster.</li></ul><p><strong>Common mistake:</strong> <code>await</code> does not work as expected inside <code>forEach</code>. Use <code>for...of</code>.</p></div><div><pre><code>// one by one: about 2 seconds
+async function slow() {
+  await wait(1000);
+  await wait(1000);
+}
+// parallel: about 1 second
+async function fast() {
+  await Promise.all([wait(1000), wait(1000)]);
+}
+
+// loop correctly
+async function each(list) {
+  for (const x of list) {
+    await wait(100);
+    console.log(x);
+  }
+}</code></pre></div></article>
+
+<article><h3>REST and JSON</h3><div><p><strong>REST</strong> is a style of web API where each URL names a resource and the HTTP method says what to do. Requests are <strong>stateless</strong>: each carries all it needs.</p>
+<div class="scroll"><table><tr><th>Method</th><th>Action</th><th>Example</th></tr><tr><td>GET</td><td>Read</td><td><code>/users/1</code></td></tr><tr><td>POST</td><td>Create</td><td><code>/users</code></td></tr><tr><td>PUT</td><td>Replace</td><td><code>/users/1</code></td></tr><tr><td>PATCH</td><td>Update part</td><td><code>/users/1</code></td></tr><tr><td>DELETE</td><td>Remove</td><td><code>/users/1</code></td></tr></table></div></div>
+<div><p><strong>Status codes:</strong> 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 500 Server Error.</p><p><strong>JSON</strong> is a text format for data. Keys and strings need double quotes. Functions, comments and trailing commas are not allowed.</p><pre><code>const obj = { name: "Asha", age: 20 };
+const text = JSON.stringify(obj);  // object to string
+// '{"name":"Asha","age":20}'
+const back = JSON.parse(text);     // string to object
+back.name                          // "Asha"</code></pre></div></article>
+
+<article><h3>Fetch API</h3><div><p><code>fetch()</code> sends an HTTP request and returns a promise for a Response.</p><ol><li>Await <code>fetch(url)</code>.</li><li>Check <code>res.ok</code> (true for status 200 to 299).</li><li>Await <code>res.json()</code>.</li></ol><p><strong>Favourite exam point:</strong> fetch rejects only on network failure. A 404 or 500 does not reject, so you must check <code>res.ok</code>.</p></div>
+<div><pre><code>// GET
+async function loadUsers() {
+  try {
+    const res = await fetch(
+      "https://jsonplaceholder.typicode.com/users");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const users = await res.json();
+    users.forEach(u =&gt; console.log(u.name));
+  } catch (err) {
+    console.log("Failed:", err.message);
+  }
+}
+
+// POST (inside an async function)
+await fetch("https://jsonplaceholder.typicode.com/posts", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ title: "Hello", userId: 1 })
+});</code></pre></div><div><p><strong>Query parameters</strong> come after <code>?</code> in the URL. <code>URLSearchParams</code> builds them and handles spaces and symbols safely.</p><p><strong>Cancelling:</strong> pass an <code>AbortController</code> signal to fetch. After <code>abort()</code>, the promise rejects with an <code>AbortError</code>.</p></div><div><pre><code>const url = "https://jsonplaceholder.typicode.com/posts/1";
+
+// PUT: replace the whole item
+await fetch(url, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ id: 1, title: "New",
+                         body: "Text", userId: 1 })
+});
+// DELETE
+const del = await fetch(url, { method: "DELETE" });
+console.log(del.ok);
+
+// query parameters
+const q = new URLSearchParams({ city: "New Delhi", page: 2 });
+q.toString();        // "city=New+Delhi&amp;page=2"
+
+// cancel after 3 seconds
+const c = new AbortController();
+setTimeout(() =&gt; c.abort(), 3000);
+await fetch(url, { signal: c.signal });</code></pre></div></article>
+<article><h3>CORS</h3><div><p><strong>Origin</strong> = protocol + domain + port. <code>http://localhost:3000</code> and <code>http://localhost:5000</code> are different origins.</p><p><strong>Same-origin policy:</strong> a page's script cannot read a response from another origin by default.</p><p><strong>CORS</strong> (cross-origin resource sharing) lets a server allow it by sending a header.</p><ul><li>The <strong>server</strong> must fix a CORS error. Front-end code cannot switch the check off.</li><li><strong>Preflight:</strong> for methods such as PUT and DELETE, or a JSON body, the browser first sends an <code>OPTIONS</code> request to ask for permission.</li><li><code>mode: "no-cors"</code> is not a fix, because you cannot read the response.</li></ul></div><div><pre><code>Page:    https://mysite.com
+Request: https://api.example.com/users
+
+Response header needed from the server:
+Access-Control-Allow-Origin: https://mysite.com
+(or * to allow every site)
+
+For preflight, also:
+Access-Control-Allow-Methods: GET, POST, PUT, DELETE
+Access-Control-Allow-Headers: Content-Type</code></pre></div></article>
+
+<article><h3>Browser storage</h3><div><div class="scroll"><table><tr><th></th><th>localStorage</th><th>sessionStorage</th></tr><tr><td>Lasts</td><td>Until cleared</td><td>Until the tab closes</td></tr><tr><td>Shared</td><td>All tabs of the same origin</td><td>That tab only</td></tr><tr><td>Size</td><td>About 5 MB</td><td>About 5 MB</td></tr><tr><td>Good for</td><td>Theme, saved list</td><td>Form steps</td></tr></table></div><p>Both store <strong>strings only</strong>, so use JSON for objects. Never store passwords or secret keys. Unlike cookies, stored data is not sent to the server automatically.</p></div>
+<div><pre><code>localStorage.setItem("theme", "dark");
+localStorage.getItem("theme");     // "dark"
+localStorage.removeItem("theme");
+localStorage.clear();
+
+// save and load an array
+const tasks = ["Read", "Practise"];
+localStorage.setItem("tasks", JSON.stringify(tasks));
+const saved =
+  JSON.parse(localStorage.getItem("tasks")) || [];
+
+sessionStorage.setItem("step", "2");  // same methods</code></pre></div><div><p><strong>Compared with cookies</strong></p><div class="scroll"><table><tr><th></th><th>Web storage</th><th>Cookies</th></tr><tr><td>Size</td><td>About 5 MB</td><td>About 4 KB each</td></tr><tr><td>Sent to server</td><td>No</td><td>Yes, with matching requests</td></tr><tr><td>Expiry</td><td>None, or tab close</td><td>Can be set</td></tr><tr><td>Main use</td><td>Page data</td><td>Login sessions</td></tr></table></div><p><strong>IndexedDB</strong> is a browser database for large structured data. It is asynchronous and can store objects and files.</p><p>The <strong>storage event</strong> tells other tabs of the same site when localStorage changes.</p></div><div><pre><code>// cookie that lasts 1 day (86400 seconds)
+document.cookie = "theme=dark; max-age=86400; path=/";
+document.cookie;     // "theme=dark"
+
+window.addEventListener("storage", e =&gt;
+  console.log(e.key, e.oldValue, e.newValue));
+
+// IndexedDB: open and create a store
+const req = indexedDB.open("school", 1);
+req.onupgradeneeded = () =&gt;
+  req.result.createObjectStore("students", { keyPath: "id" });
+req.onsuccess = () =&gt; {
+  const tx = req.result.transaction("students", "readwrite");
+  tx.objectStore("students").put({ id: 1, name: "Asha" });
+};</code></pre></div></article>
+
+<article><h3>ES6 modules</h3><div><ul><li>A module is a file with its own scope that shares code by <code>export</code> and <code>import</code>.</li><li><strong>Named export:</strong> many per file, imported with <code>{ }</code> and the same name.</li><li><strong>Default export:</strong> one per file, imported with any name.</li><li>Load with <code>type="module"</code>. Modules are deferred and use strict mode.</li><li>They need a web server. Opening the file directly gives a CORS error.</li></ul></div>
+<div><pre><code>// math.js
+export const PI = 3.14;
+export function add(a, b) { return a + b; }
+export default function multiply(a, b) { return a * b; }
+
+// main.js
+import multiply, { PI, add as sum } from "./math.js";
+console.log(sum(2, 3), multiply(2, 3));  // 5 6</code></pre><pre><code>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</code></pre></div><div><p><strong>Dynamic import:</strong> <code>import()</code> loads a module only when needed and returns a promise. It makes the first load faster.</p><div class="scroll"><table><tr><th></th><th>ES modules</th><th>CommonJS</th></tr><tr><td>Import</td><td><code>import x from "./x.js"</code></td><td><code>const x = require("./x")</code></td></tr><tr><td>Export</td><td><code>export</code></td><td><code>module.exports</code></td></tr><tr><td>Loading</td><td>Asynchronous</td><td>Synchronous</td></tr><tr><td>Used in</td><td>Browsers and Node</td><td>Node</td></tr></table></div></div><div><pre><code>// load only on click
+btn.addEventListener("click", async () =&gt; {
+  const { add } = await import("./math.js");
+  console.log(add(2, 3));    // 5
+});
+
+// import everything under one name
+import * as math from "./math.js";
+math.add(1, 2);</code></pre><pre><code>// CommonJS (Node)
+// math.js
+module.exports = { add: (a, b) =&gt; a + b };
+// main.js
+const { add } = require("./math");</code></pre></div></article>
+
+<article><h3>Modern tooling</h3><div><div class="scroll"><table><tr><th>Tool</th><th>Purpose</th></tr><tr><td>Node.js</td><td>Runs JavaScript outside the browser</td></tr><tr><td>npm</td><td>Installs and manages packages</td></tr><tr><td><code>package.json</code></td><td>Lists dependencies and scripts</td></tr><tr><td>Vite, webpack</td><td>Dev server and bundling</td></tr><tr><td>Babel</td><td>Converts new syntax for older browsers</td></tr><tr><td>ESLint, Prettier</td><td>Finds mistakes, formats code</td></tr><tr><td>Git</td><td>Tracks versions of code</td></tr></table></div></div>
+<div><pre><code>npm create vite@latest my-app   # new project
+cd my-app
+npm install                     # install packages
+npm run dev                     # local dev server
+npm run build                   # output in dist/</code></pre><p><strong>Bundling</strong> joins files. <strong>Minifying</strong> removes spaces and shortens names. <strong>Tree shaking</strong> drops unused exports.</p></div><div><p><strong>Dependencies</strong></p><ul><li><code>dependencies</code> are needed when the app runs.</li><li><code>devDependencies</code> are needed only while developing, such as Vite and ESLint. Install with <code>-D</code>.</li><li><code>package-lock.json</code> records the exact version of every package, so everyone installs the same. Commit it to Git.</li><li><code>node_modules</code> is large and can be rebuilt. Add it to <code>.gitignore</code>.</li></ul><p><strong>Versions:</strong> major.minor.patch, for example 4.17.2</p><ul><li><code>^4.17.2</code> allows minor and patch updates.</li><li><code>~4.17.2</code> allows patch updates only.</li></ul></div><div><pre><code>npm install axios        # dependency
+npm install -D eslint    # dev dependency
+npm ci                   # exact install from the lock file
+npx eslint .             # run a package's command</code></pre><pre><code>{
+  "name": "my-app",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": { "axios": "^1.7.0" },
+  "devDependencies": { "vite": "^6.0.0" }
+}</code></pre></div></article>
+
+<article><h3>Static-site deployment</h3><div><p>A <strong>static site</strong> serves ready-made HTML, CSS and JS files. No server code builds the page on each request.</p><div class="scroll"><table><tr><th>Host</th><th>How to deploy</th><th>Serverless functions</th></tr><tr><td>GitHub Pages</td><td>Repository Settings, Pages, choose branch</td><td>No</td></tr><tr><td>Netlify</td><td>Connect Git, or drag and drop a folder</td><td>Yes</td></tr><tr><td>Vercel</td><td>Import the Git repository, or use the CLI</td><td>Yes</td></tr></table></div><p>For a Vite project on Netlify or Vercel: build command <code>npm run build</code>, output folder <code>dist</code>.</p></div>
+<div><pre><code>git init
+git add .
+git commit -m "First version"
+git branch -M main
+git remote add origin https://github.com/USER/REPO.git
+git push -u origin main
+
+# GitHub Pages address:
+# https://USER.github.io/REPO/</code></pre><ul><li>Name the home page <code>index.html</code>.</li><li>Use relative paths such as <code>./style.css</code>.</li><li>File names are case-sensitive once online.</li><li><strong>Continuous deployment:</strong> each push to Git updates the site automatically.</li></ul></div><div><p><strong>GitHub Pages</strong></p><ul><li>Push the project to a GitHub repository.</li><li>Open Settings, then Pages.</li><li>Under Source, choose Deploy from a branch.</li><li>Choose <code>main</code> and <code>/ (root)</code>, then save.</li></ul><p><strong>Netlify</strong></p><ul><li>Log in and add a new project.</li><li>Import from Git, or drag in the built folder.</li><li>Set the build command and publish folder, then deploy.</li></ul><p><strong>Vercel</strong></p><ul><li>Log in, choose Add New, then Project.</li><li>Import the repository. The framework is usually detected.</li><li>Press Deploy.</li></ul><p>Button names can change a little as the sites are updated.</p></div><div><pre><code># deploy from the terminal
+npx netlify-cli deploy --prod
+npx vercel --prod
+
+# netlify.toml
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# single-page app: send all paths to index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200</code></pre><pre><code>// vite.config.js for GitHub Pages project sites
+export default { base: "/REPO/" };</code></pre></div></article>
+<article><h3>Domains, HTTPS and environment variables</h3><div><p><strong>Custom domain</strong></p><ul><li>Buy a domain and add it in the host's settings.</li><li>Add the DNS records that the host shows you.</li><li>An <strong>A record</strong> points a domain to an IP address.</li><li>A <strong>CNAME record</strong> points a name, such as www, to another name.</li></ul><p><strong>HTTPS</strong> encrypts data between browser and server. All three hosts provide free certificates.</p><p><strong>Environment variables</strong> keep settings and secrets out of the code.</p><ul><li>Set them in the project settings on Netlify or Vercel, then deploy again.</li><li>Read them in server code with <code>process.env.NAME</code>.</li><li><strong>Warning:</strong> Vite puts any variable starting with <code>VITE_</code> into the browser code, so never use that prefix for a secret.</li></ul></div><div><pre><code>Type    Name   Value
+A       @      IP address given by the host
+CNAME   www    USER.github.io</code></pre><pre><code># .env (local only, never commit)
+API_KEY=your-secret-key
+VITE_API_URL=https://api.example.com
+
+# .gitignore
+.env
+node_modules
+dist</code></pre><pre><code>// server code or serverless function
+const key = process.env.API_KEY;
+
+// Vite browser code: public values only
+const url = import.meta.env.VITE_API_URL;</code></pre></div></article>
+
+</div></section>
+
+<style>.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,52px)}.cmp h3{font-size:20px;margin-bottom:4px}.cmp td{width:50%}@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:600;padding:14px 0;font-size:17px}details>div{padding:0 0 16px 18px;max-width:75ch}#practice h3{margin:28px 0 6px}</style>
+<section id="compare"><div class="band u"><h2>Common "differentiate between" questions</h2></div><div class="band cmp" id="cmp"></div></section>
+
+<section id="practice"><div class="band u"><h2>Practice questions</h2><p>Answer first, then open each one to check.</p></div><div class="band" id="qa"></div></section>
+<div class="pn"><button id="prev"></button><button id="next"></button></div></main></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const press=(box,b)=>box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+$('#bs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;press($('#bs'),b);const c=b.dataset.v==='content-box';
+$('#cw').textContent=c?'200px':'150px';
+$('#bt').textContent=c?'width: 200px sets the content only. Visible width = 200 + 40 + 10 = 250px.':'width: 200px includes padding and border. Content = 200 − 40 − 10 = 150px.'});
+// Flexbox lab: [property, [[value, meaning], ...]]; the first value is the CSS default
+const FC=[
+['display',[['flex','Turns on Flexbox: the children become flex items in a row.'],['block','Normal flow: Flexbox is off, so the other options have no effect.']]],
+['flex-direction',[['row','Main axis runs left to right.'],['row-reverse','Main axis runs right to left.'],['column','Main axis runs top to bottom.'],['column-reverse','Main axis runs bottom to top.']]],
+['flex-wrap',[['nowrap','All items stay on one line and may shrink.'],['wrap','Items move to a new line when there is no room.'],['wrap-reverse','Items wrap, and new lines are added in the opposite direction.']]],
+['justify-content',[['flex-start','Items are packed at the start of the main axis.'],['flex-end','Items are packed at the end of the main axis.'],['center','Items are centred on the main axis.'],['space-between','First and last items touch the edges, with equal space between.'],['space-around','Equal space around each item, so the edges get half as much.'],['space-evenly','Equal space between all items and at the edges.']]],
+['align-items',[['stretch','Items fill the cross axis.'],['flex-start','Items sit at the start of the cross axis.'],['flex-end','Items sit at the end of the cross axis.'],['center','Items are centred on the cross axis.'],['baseline','Items line up on the bottom of their text. Compare box 2.']]],
+['align-content',[['stretch','Wrapped lines stretch to fill the container.'],['flex-start','Lines are packed at the start.'],['flex-end','Lines are packed at the end.'],['center','Lines are centred.'],['space-between','Equal space between lines.'],['space-around','Equal space around lines.']]],
+['gap',[['0px','No space between items.'],['10px','10px between items.'],['30px','30px between items.']]]],
+FI=[
+['flex-grow',[['0','Box 2 does not grow.'],['1','Box 2 takes the free space.']]],
+['flex-shrink',[['1','Box 2 can shrink when space is short.'],['0','Box 2 keeps its size. Use 12 boxes and nowrap to compare.']]],
+['flex-basis',[['auto','Box 2 starts from its content size.'],['150px','Box 2 starts at 150px along the main axis.'],['50%','Box 2 starts at half of the container.']]],
+['align-self',[['auto','Box 2 follows align-items.'],['stretch','Only box 2 stretches.'],['flex-start','Only box 2 moves to the start of the cross axis.'],['flex-end','Only box 2 moves to the end of the cross axis.'],['center','Only box 2 is centred on the cross axis.']]],
+['order',[['0','Box 2 keeps its place.'],['-1','Box 2 comes first.'],['1','Box 2 comes last.']]]],
+FN=[['boxes',[['3','3 boxes.'],['6','6 boxes.'],['12','12 boxes. Try flex-wrap with this.']]]];
+const FA=[['flex',[['0 1 auto','Default: each box keeps its content size.'],['1','Every box gets an equal width.'],['1 1 auto','Boxes grow from their content size, so widths can differ.']]]],
+FP=[['Equal width boxes',{a:{flex:'1'}},'flex: 1 on every item shares the width equally.'],['Equal gaps, edges included',{c:{'justify-content':'space-evenly',gap:'0px'}},'space-evenly makes every gap the same, including the edges.'],['Equal gaps, no edge gap',{c:{'justify-content':'space-between',gap:'0px'}},'space-between puts equal gaps between boxes only.'],['Centre everything',{c:{'justify-content':'center','align-items':'center'}},'Centred on both axes.']];
+const pos=[['stretch','fills the cell'],['start','sits at the start of the cell'],['end','sits at the end of the cell'],['center','is centred in the cell']];
+const dist=w=>[['stretch',`Auto-sized ${w} stretch to fill the container.`],['start',`The ${w} are packed at the start.`],['end',`The ${w} are packed at the end.`],['center',`The ${w} are centred.`],['space-between',`Equal space between ${w}, none at the edges.`],['space-around',`Equal space around ${w}; the edges get half.`],['space-evenly',`Equal space between ${w} and at the edges.`]];
+const GC=[
+['display',[['grid','Turns on Grid for the children.'],['block','Normal flow: Grid is off, so the other options have no effect.']]],
+['grid-template-columns',[['none','No columns defined, so there is one column.'],['repeat(2, 1fr)','2 equal columns.'],['repeat(3, 1fr)','3 equal columns.'],['1fr 2fr 1fr','The middle column is twice as wide.'],['100px 1fr','Fixed first column; the second takes the rest.'],['repeat(3, 70px)','3 fixed columns. Free space is left for justify-content.'],['repeat(auto-fit, minmax(80px, 1fr))','As many columns as fit; empty ones collapse, so items stretch.'],['repeat(auto-fill, minmax(80px, 1fr))','As many columns as fit; empty ones are kept. Compare with 3 boxes.']]],
+['grid-template-rows',[['none','Row heights are automatic.'],['repeat(2, 1fr)','2 equal rows.'],['60px 120px','First row 60px, second row 120px.'],['repeat(2, 50px)','2 fixed rows. Free space is left for align-content.']]],
+['gap',[['0px','No space between cells.'],['10px','10px between rows and columns.'],['30px','30px between rows and columns.'],['10px 30px','10px between rows, 30px between columns.']]],
+['justify-items',pos.map(([v,t])=>[v,`Left to right, each item ${t}.`])],
+['align-items',pos.map(([v,t])=>[v,`Top to bottom, each item ${t}.`])],
+['justify-content',dist('columns')],['align-content',dist('rows')],
+['grid-auto-flow',[['row','Items fill row by row.'],['column','Items fill column by column.'],['row dense','Row by row, and later items fill empty holes.']]]],
+GI=[
+['grid-column',[['auto','Box 2 is placed automatically.'],['span 2','Box 2 covers 2 columns.'],['1 / 3','Box 2 runs from line 1 to line 3.'],['1 / -1','Box 2 covers the full row.']]],
+['grid-row',[['auto','Box 2 is placed automatically.'],['span 2','Box 2 covers 2 rows.'],['1 / 3','Box 2 runs from row line 1 to line 3.']]],
+['justify-self',[['auto','Box 2 follows justify-items.'],...pos.map(([v,t])=>[v,`Left to right, box 2 ${t}.`])]],
+['align-self',[['auto','Box 2 follows align-items.'],...pos.map(([v,t])=>[v,`Top to bottom, box 2 ${t}.`])]]],
+GN=[['boxes',[['3','3 boxes.'],['6','6 boxes.'],['9','9 boxes.']]]],
+GP=[['Equal columns',{c:{'grid-template-columns':'repeat(3, 1fr)'}},'repeat(3, 1fr) makes 3 equal columns.'],['Equal rows and columns',{c:{'grid-template-columns':'repeat(3, 1fr)','grid-template-rows':'repeat(2, 1fr)'}},'1fr tracks in both directions make every cell the same size.'],['Equal gaps, edges included',{c:{'grid-template-columns':'repeat(3, 70px)','grid-template-rows':'repeat(2, 50px)','justify-content':'space-evenly','align-content':'space-evenly',gap:'0px'}},'Fixed tracks with space-evenly make the gaps equal in each direction.'],['Centre everything',{c:{'justify-items':'center','align-items':'center'}},'Each item is centred in its cell.']];
+const dflt=L=>Object.fromEntries(L.map(([k,v])=>[k,v[0][0]]));
+const lab=(root,D,start,hint)=>{const q=x=>root.querySelector(x);let F,hot;
+const grp=(t,g)=>D[g]?`<h5>${t}</h5>`+D[g].map(([k,v])=>`<div class="pick" data-g="${g}" data-k="${k}"><b>${k}</b>${v.map(([x])=>`<button>${x}</button>`).join('')}</div>`).join(''):'';
+q('.fp').innerHTML=`<h5>Quick: equal space</h5><div class="pick">${D.p.map(([t],i)=>`<button data-p="${i}">${t}</button>`).join('')}</div>`+grp('Number of boxes','n')+grp('Container options','c')+grp('All items','a')+grp('Item options (box 2, yellow)','i');
+const css=(sel,o,g)=>Object.keys(o).length?`${sel} {\n${Object.entries(o).map(([k,v])=>{const l=`  ${k}: ${v};`;return hot.has(g+k)?`<mark>${l}</mark>`:l}).join('\n')}\n}`:'';
+const draw=()=>{const n=+F.n.boxes,box=q('.fx');
+box.innerHTML=Array.from({length:n},(_,i)=>`<span>${i+1}</span>`).join('');
+for(const k in F.c)box.style.setProperty(k,F.c[k]);
+for(const x of box.children)for(const k in F.a)x.style.setProperty(k,F.a[k]);
+for(const k in F.i)box.children[1].style.setProperty(k,F.i[k]);
+q('.fc').innerHTML='/* CSS */\n'+[css('.container',{...F.c,height:(innerWidth>960?260:180)+'px'},'c'),css('.item',F.a,'a'),css('.item2',F.i,'i')].filter(Boolean).join('\n\n')+`\n\n&lt;!-- HTML --&gt;\n&lt;div class="container"&gt;\n${Array.from({length:n},(_,i)=>`  &lt;div class="item${i===1?' item2':''}"&gt;${i+1}&lt;/div&gt;`).join('\n')}\n&lt;/div&gt;`;
+root.querySelectorAll('.pick[data-k]').forEach(p=>{const {g,k}=p.dataset,now=F[g][k]??dflt(D[g])[k];p.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',now===b.textContent))})};
+const reset=()=>{F={n:dflt(D.n),c:dflt(D.c),a:{},i:{}};Object.assign(F.n,start.n);Object.assign(F.c,start.c);hot=new Set();draw();q('.fn').textContent='Press an option to see what it does.'};
+q('.fp').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.p){const [,set,t]=D.p[b.dataset.p];reset();for(const g in set)for(const k in set[g]){F[g][k]=set[g][k];hot.add(g+k)}draw();q('.fn').textContent=t;return}
+const {g,k}=b.parentElement.dataset,v=b.textContent;F[g][k]=v;hot=new Set([g+k]);draw();
+q('.fn').textContent=(g==='n'?'':`${k}: ${v}. `)+D[g].find(x=>x[0]===k)[1].find(x=>x[0]===v)[1]+(F.c.display==='block'&&k!=='display'&&g!=='n'?` Set display: ${D.c[0][1][0][0]} to see it.`:hint(k,F))});
+q('.freset').addEventListener('click',reset);
+q('.fcopy').addEventListener('click',async()=>{const b=q('.fcopy');try{await navigator.clipboard.writeText(q('.fc').textContent);b.textContent='Copied'}catch{b.textContent='Select the code to copy'}setTimeout(()=>b.textContent='Copy code',1500)});
+reset()};
+lab($('#flab'),{p:FP,n:FN,c:FC,a:FA,i:FI},{c:{gap:'10px'}},(k,F)=>k==='align-content'&&F.c['flex-wrap']==='nowrap'?' It needs flex-wrap: wrap to have any effect.':'');
+lab($('#glab'),{p:GP,n:GN,c:GC,i:GI},{n:{boxes:'6'},c:{'grid-template-columns':'repeat(3, 1fr)',gap:'10px'}},(k,F)=>k==='justify-content'&&/fr/.test(F.c['grid-template-columns'])?' 1fr columns leave no free space, so choose repeat(3, 70px) to see it.':k==='align-content'&&/fr/.test(F.c['grid-template-rows'])?' 1fr rows leave no free space, so choose repeat(2, 50px) to see it.':'');
+const C=[
+['Flexbox','Grid',['One dimension','Two dimensions'],['Best for navbars and small groups','Best for whole page layouts'],['display: flex','display: grid']],
+['Transition','Animation',['Two states: start and end','Many steps with @keyframes'],['Needs a trigger','Can start by itself'],['Runs once per change','Can loop forever']],
+['Class','ID',['Reusable on many elements','Unique in the page'],['Written .name','Written #name'],['Specificity 0,1,0','Specificity 1,0,0']],
+['==','===',['Compares after type conversion','Compares value and type'],['5 == "5" is true','5 === "5" is false']],
+['null','undefined',['Set on purpose by the programmer','Default for a variable with no value'],['typeof gives "object"','typeof gives "undefined"']],
+['map','forEach',['Returns a new array','Returns undefined'],['Can be chained','Cannot be chained']],
+['Promise .then()','async / await',['Chained callbacks','Reads like normal step-by-step code'],['Errors with .catch()','Errors with try...catch']],
+['localStorage','Cookies',['About 5 MB','About 4 KB each'],['Never sent automatically','Sent with matching requests']],
+['call / apply','bind',['Run the function now','Returns a new function']],
+['Shallow copy','Deep copy',['Nested objects are shared','Everything is separate'],['{ ...obj }','structuredClone(obj)']],
+['Named export','Default export',['Many per file','One per file'],['Import with { name }','Import with any name']]];
+$('#cmp').innerHTML=C.map(([a,b,...r])=>`<div><h3>${esc(a)} and ${esc(b)}</h3><table><tr><th>${esc(a)}</th><th>${esc(b)}</th></tr>${r.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table></div>`).join('');
+const Q={'Unit III':[
+['Which colour wins: #a { color: red } or .b.c { color: blue }, on an element that matches both?','Red. #a is 1,0,0 and .b.c is 0,2,0. IDs are compared first, so no number of classes can beat one ID.'],
+['An element has width 300px, padding 10px and border 2px. What is its visible width in each box-sizing mode?','content-box: 300 + 20 + 4 = 324px. border-box: 300px.'],
+['Explain mobile-first design with an example.','Write base styles for small screens, then add min-width media queries. Example: one column by default, and two columns inside @media (min-width: 768px). Mention the viewport meta tag.'],
+['How do you centre an element horizontally and vertically?','On the parent: display: flex; justify-content: center; align-items: center; and give the parent a height. With Grid: display: grid; place-items: center.']],
+'Unit IV':[
+['What is the output of [1,2,3,4].filter(x => x > 2).map(x => x * 10)?','[30, 40]. filter keeps 3 and 4, then map multiplies each by 10.'],
+['What does console.log("5" + 3, "5" - 3) print?','53 2. The + joins as text because one side is a string. The - converts both to numbers.'],
+['What is event delegation and why is it useful?','One listener on a parent handles events from its children using event.target. It works because events bubble. It needs fewer listeners and covers children added later.'],
+['Write code to add a new list item on a button click.','btn.addEventListener("click", () => { const li = document.createElement("li"); li.textContent = "Item"; document.querySelector("ul").append(li); });']],
+'Unit V':[
+['Output order: log 1, setTimeout log 2 with 0 ms, resolved promise log 3, log 4?','1, 4, 3, 2. Synchronous code first, then promise callbacks, then timers.'],
+['Does fetch go to catch when the server returns 404?','No. It rejects only on network failure. Check res.ok and throw an error yourself.'],
+['How do you store an array in localStorage?','Convert it with JSON.stringify when saving, and read it back with JSON.parse, because storage holds strings only.'],
+['What is a CORS error and who can fix it?','The browser blocks a script from reading a response from another origin unless that server allows it. The server fixes it by sending the Access-Control-Allow-Origin header. Front-end code cannot switch the check off.']]};
+$('#qa').innerHTML=Object.entries(Q).map(([u,l])=>`<h3>${u}</h3>${l.map(([q,a])=>`<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join('')}`).join('');
+// left menu: one entry per topic; the right side shows the chosen topic only
+const H={css:['#0a5cff','#fff'],js:['#ffb400','#101216'],async:['#d81f18','#fff'],compare:['#00a05a','#101216'],practice:['#00a05a','#101216']},T=[];
+let nav='';
+for(const s of document.querySelectorAll('main>section')){
+const [c,t]=H[s.id],arts=[...s.querySelectorAll('article')],h=s.querySelector('h2').textContent;
+if(s.id!=='practice')nav+=`<h2 style="--c:${c}">${s.id==='compare'?'Revision':h}</h2>`;
+for(const p of arts.length?arts:[s.querySelector('.band:not(.u)')]){
+const name=arts.length?p.querySelector('h3').textContent:s.id==='compare'?'Differences':'Practice questions';
+const id=arts.length?name.toLowerCase().replace(/[^a-z0-9]+/g,'-'):s.id==='compare'?'differences':'questions';
+T.push({id,name,p,s});nav+=`<a href="#${id}" style="--c:${c};--t:${t}">${name}</a>`}}
+$('#list').innerHTML=nav;
+let cur=0;
+const menu=o=>{$('#list').classList.toggle('open',o);$('#menu').setAttribute('aria-expanded',o)};
+const show=scroll=>{const k=location.hash.slice(1);let i=T.findIndex(x=>x.id===k);if(i<0)i=Math.max(0,T.findIndex(x=>x.s.id===k));cur=i;
+for(const x of T)x.s.hidden=x.s!==T[i].s;
+T.forEach((x,n)=>x.p.hidden=n!==i);
+$('#list').querySelectorAll('a').forEach((a,n)=>{if(n===i){a.setAttribute('aria-current','page');const d=$('#side'),y=a.offsetTop;if(y<d.scrollTop||y>d.scrollTop+d.clientHeight-60)d.scrollTop=y-120}else a.removeAttribute('aria-current')});
+$('#prev').hidden=i===0;$('#next').hidden=i===T.length-1;
+$('#prev').textContent=i?'← '+T[i-1].name:'';$('#next').textContent=i<T.length-1?T[i+1].name+' →':'';
+menu(false);if(scroll)scrollTo(0,0)};
+$('#list').addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();location.hash=a.hash;show(true)});
+$('#menu').addEventListener('click',()=>menu(!$('#list').classList.contains('open')));
+$('#prev').addEventListener('click',()=>{location.hash=T[cur-1].id});$('#next').addEventListener('click',()=>{location.hash=T[cur+1].id});
+addEventListener('hashchange',()=>show(true));show(false);
+document.querySelectorAll('pre code:not(.fc)').forEach(c=>c.innerHTML=c.innerHTML.replace(/\/\*[\s\S]*?\*\/|(?<![:"])\/\/.*|^# .*|(?<= )# .*/gm,m=>`<i>${m}</i>`));
+}
+</script></body></html>
