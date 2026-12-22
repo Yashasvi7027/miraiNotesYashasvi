@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Waiting Without Freezing: callbacks, promises, async/await</title><meta name="claude:search" content="An interactive, playful explainer of callbacks, promises and async/await using a pizza shop story with a run button, error toggle and quiz."><style>
+:root{--bg:#fff8ec;--fg:#2b2540;--card:#fff;--ac:#7c5cff;--ac2:#ff7a59;--ok:#12a46b;--bad:#e5484d;--bd:#eadfc9;--code:#2b2540;--codefg:#f6f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141f;--fg:#f1ecff;--card:#231f30;--bd:#3a3450;--code:#0f0c16;--ok:#3ddc97;--bad:#ff7b80}}
+:root[data-theme="dark"]{--bg:#17141f;--fg:#f1ecff;--card:#231f30;--bd:#3a3450;--code:#0f0c16;--ok:#3ddc97;--bad:#ff7b80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.1em 0}h2{margin-top:1.8em}
+.hero{background:linear-gradient(135deg,#7c5cff,#ff7a59);color:#fff;border-radius:24px;padding:24px;margin-bottom:20px}.hero p{margin:.3em 0 0;font-size:1.1rem}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0}.card h3{margin:.1em 0}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--code);color:var(--codefg);padding:14px;border-radius:12px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:10px 0}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+button.alt{background:var(--card);color:var(--fg);border:2px solid var(--bd)}button.on{background:var(--ac2)}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+input,select,textarea{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.log{min-height:90px;font-family:ui-monospace,monospace;font-size:.88rem}.log div{padding:3px 0;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.big{font-size:2rem}.muted{opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main>
+<div class="hero"><h1>⏳ Waiting Without Freezing</h1><p>JavaScript has one chef. Callbacks, promises and async/await are three ways to say: “start the oven, and tell me when it’s done!”</p></div>
+<div class="card"><h3>🍕 The pizza shop story</h3><p>A pizza needs steps: <b>dough → sauce → bake</b>. Baking takes time, but the chef shouldn’t stare at the oven. JavaScript sets a timer and keeps working. That’s <b>asynchronous</b> code.</p></div>
+<h2>Pick a style, then press Order!</h2>
+<div class="row" id="tabs"></div>
+<pre data-k="cb">// 📞 Callback: "call me back when you're done"
+stepCb('Dough', 600, (err, r) => {
+  if (err) return oops(err);
+  stepCb('Sauce', 600, (err, r) => {
+    if (err) return oops(err);
+    stepCb('Bake', 800, (err, r) => {
+      // pyramid of doom 😵 gets deeper and deeper
+    });
+  });
+});</pre>
+<pre data-k="pr" hidden>// 🎟️ Promise: "here's a buzzer ticket for later"
+step('Dough')
+  .then(() => step('Sauce'))
+  .then(() => step('Bake'))
+  .then(() => console.log('Pizza ready!'))
+  .catch(err => console.log('Oops', err.message))
+  .finally(() => console.log('Clean up'));</pre>
+<pre data-k="aw" hidden>// 😎 async/await: reads like normal steps
+async function order() {
+  try {
+    await step('Dough');
+    await step('Sauce');
+    await step('Bake');
+    console.log('Pizza ready!');
+  } catch (err) {
+    console.log('Oops', err.message);
+  } finally {
+    console.log('Clean up');
+  }
+}</pre>
+<div class="row"><button id="run">🍕 Order pizza</button><label><input type="checkbox" id="fail"> 🔥 Burn the pizza (make it fail)</label></div>
+<div class="card log" id="log" aria-live="polite">Press the button and watch the steps appear…</div>
+<h2>Meet the trio</h2>
+<div class="grid">
+<div class="card"><div class="big">📞</div><h3>Callback</h3><p>A function you hand over: “call this when finished.” Simple, but nesting gets messy.</p></div>
+<div class="card"><div class="big">🎟️</div><h3>Promise</h3><p>A buzzer ticket with 3 states: <b>pending</b> ⏳, <b>fulfilled</b> ✅ or <b>rejected</b> ❌. Chain with <code>.then</code>, catch with <code>.catch</code>.</p></div>
+<div class="card"><div class="big">😎</div><h3>async / await</h3><p>Promises in disguise. <code>await</code> pauses <i>this function</i> only, and errors use normal <code>try/catch</code>.</p></div>
+</div>
+<h2>🧠 Quick quiz</h2>
+<div class="card" id="qz"></div>
+<script>
+const $=s=>document.querySelector(s);
+function quiz(el,q){el.innerHTML='';const p=document.createElement('p');p.innerHTML=q.q;el.appendChild(p);const r=document.createElement('div');r.className='row';const f=document.createElement('p');q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>{f.className=i===q.a?'ok':'bad';f.textContent=(i===q.a?'🎉 Yes! ':'🤔 Not quite. ')+q.e};r.appendChild(b)});el.append(r,f)}
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const log=(t,c='')=>{const d=document.createElement('div');d.className=c;d.textContent=t;$('#log').appendChild(d)};
+const failing=()=>$('#fail').checked;
+const stepCb=(n,ms,cb,fail)=>setTimeout(()=>fail?cb(new Error(n+' went wrong')):cb(null,n+' ✅'),ms);
+const step=(n,ms,fail)=>new Promise((res,rej)=>setTimeout(()=>fail?rej(new Error(n+' went wrong')):res(n+' ✅'),ms));
+const run={
+cb:()=>new Promise(done=>{const oops=e=>{log('😱 '+e.message,'bad');done()};
+ stepCb('Dough',600,(e,r)=>{if(e)return oops(e);log(r);
+ stepCb('Sauce',600,(e,r)=>{if(e)return oops(e);log(r);
+ stepCb('Bake',800,(e,r)=>{if(e)return oops(e);log(r);log('🍕 Pizza ready!','ok');done()},failing())})})}),
+pr:()=>step('Dough',600).then(r=>{log(r);return step('Sauce',600)}).then(r=>{log(r);return step('Bake',800,failing())}).then(r=>{log(r);log('🍕 Pizza ready!','ok')}).catch(e=>log('😱 '+e.message,'bad')).finally(()=>log('🧹 Kitchen cleaned')),
+aw:async()=>{try{log(await step('Dough',600));log(await step('Sauce',600));log(await step('Bake',800,failing()));log('🍕 Pizza ready!','ok')}catch(e){log('😱 '+e.message,'bad')}finally{log('🧹 Kitchen cleaned')}}};
+let cur='cb';const tb=$('#tabs');
+Object.entries({cb:'📞 Callbacks',pr:'🎟️ Promises',aw:'😎 async/await'}).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=v;b.className=k==='cb'?'on':'alt';b.dataset.k=k;b.onclick=()=>{cur=k;[...tb.children].forEach(x=>x.className=x.dataset.k===k?'on':'alt');document.querySelectorAll('pre[data-k]').forEach(p=>p.hidden=p.dataset.k!==k)};tb.appendChild(b)});
+$('#run').onclick=async()=>{$('#log').innerHTML='';$('#run').disabled=true;log('👨‍🍳 Order received! (the chef keeps working, no freezing)');await run[cur]();$('#run').disabled=false};
+quiz($('#qz'),{q:'What prints?<pre>console.log("A");\nsetTimeout(() => console.log("B"), 0);\nconsole.log("C");</pre>',o:['A B C','A C B','C A B'],a:1,e:'Even a 0 ms timer waits until the current code finishes, so B comes last.'});
+</script>
+</main></body></html>

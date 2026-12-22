@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Talking to Servers: Fetch, REST and JSON</title><meta name="claude:search" content="A beginner-friendly interactive course on the Fetch API, REST, status codes and JSON, with full forms of JSON, REST, API and HTTP, a step-by-step request and response diagram, a JSON journey diagram, a URL splitter, JSON lab, pretend pet shop API playground, error handling, practice exercises, quizzes and a glossary."><style>
+:root{--bg:#fff8ec;--fg:#2b2540;--card:#fff;--ac:#7c5cff;--ac2:#ff7a59;--ok:#12a46b;--bad:#e5484d;--bd:#eadfc9;--code:#2b2540;--codefg:#f6f1ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17141f;--fg:#f1ecff;--card:#231f30;--bd:#3a3450;--code:#0f0c16;--ok:#3ddc97;--bad:#ff7b80}}
+:root[data-theme="dark"]{--bg:#17141f;--fg:#f1ecff;--card:#231f30;--bd:#3a3450;--code:#0f0c16;--ok:#3ddc97;--bad:#ff7b80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.1em 0}h2{margin-top:1.8em}
+.hero{background:linear-gradient(135deg,#7c5cff,#ff7a59);color:#fff;border-radius:24px;padding:24px;margin-bottom:20px}.hero p{margin:.3em 0 0;font-size:1.1rem}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:16px;margin:14px 0}.card h3{margin:.1em 0}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{background:var(--code);color:var(--codefg);padding:14px;border-radius:12px;overflow-x:auto;font-size:.85rem;line-height:1.5;margin:10px 0}
+button,select,input,textarea{font:inherit;color:var(--fg)}
+button{background:var(--ac);color:#fff;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:700}
+button.alt{background:var(--card);color:var(--fg);border:2px solid var(--bd)}button.on{background:var(--ac2)}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+input,select,textarea{background:var(--card);border:2px solid var(--bd);border-radius:10px;padding:8px 10px;max-width:100%}
+textarea{width:100%;font-family:ui-monospace,monospace;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.log{min-height:90px;font-family:ui-monospace,monospace;font-size:.88rem}.log div{padding:3px 0;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.big{font-size:2rem}.muted{opacity:.75}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toc a{background:var(--card);border:2px solid var(--bd);border-radius:999px;padding:4px 12px;color:var(--fg);text-decoration:none;font-weight:700;font-size:.9rem}
+.lesson{background:var(--card);border:2px solid var(--bd);border-radius:22px;padding:4px 18px 16px;margin:26px 0}.lesson h2{margin:.8em 0 .3em}.lesson .card{background:var(--bg)}
+.num{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:2em;height:2em;text-align:center;line-height:2em;margin-right:8px;font-size:.8em}
+.note{border-left:6px solid var(--ac);background:rgba(124,92,255,.12);padding:10px 14px;border-radius:8px;margin:12px 0}.warn{border-left-color:var(--bad);background:rgba(229,72,77,.12)}.tip{border-left-color:var(--ok);background:rgba(18,164,107,.12)}
+details{background:var(--bg);border:2px dashed var(--bd);border-radius:12px;padding:8px 12px;margin:8px 0}summary{cursor:pointer;font-weight:700}
+dt{font-weight:700;margin-top:10px}dd{margin:0}.badge{display:inline-block;padding:4px 14px;border-radius:999px;border:2px solid var(--bd);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.bad-t,.good-t{font-weight:700;margin:6px 0 0}.bad-t{color:var(--bad)}.good-t{color:var(--ok)}
+.ft{font-size:.9rem;opacity:.8;text-align:center;margin-top:30px}
+</style></head><body><main>
+<div class="hero"><h1>🌐 Talking to Servers</h1><p>Fetch, REST and JSON, explained from zero. How a web page asks another computer for data, and how it understands the answer.</p></div>
+<div class="note"><b>Before you start:</b> you should know basic JavaScript objects (<code>{name: "Mochi"}</code>) and have seen <code>async/await</code> (lesson 1 of the async page). Everything else is explained here. Press every 🎮 button!</div>
+<div class="toc"><a href="#lf">⭐ Full forms &amp; diagrams</a><a href="#l1">1 Client &amp; server</a><a href="#l2">2 URLs</a><a href="#l3">3 JSON</a><a href="#l4">4 REST</a><a href="#l5">5 fetch()</a><a href="#l6">6 Errors</a><a href="#l7">7 Show data</a><a href="#l8">8 Mistakes</a><a href="#l9">9 Practice</a><a href="#gl">Glossary</a></div>
+
+<div class="lesson" id="lf"><h2><span class="num">⭐</span>Full forms and how it all works (with diagrams)</h2>
+<style>
+.sv-g{opacity:.25;transition:opacity .3s}.sv-g.on{opacity:1}.sv-box{fill:var(--card);stroke:var(--ac);stroke-width:3}.sv-t{fill:var(--fg);font:700 17px "Trebuchet MS",sans-serif}.sv-s{fill:var(--fg);font:13px "Trebuchet MS",sans-serif}.sv-code{fill:var(--fg);font:13px ui-monospace,Menlo,monospace}.sv-ln{stroke:var(--ac2);stroke-width:4}.sv-ln2{stroke:var(--ok);stroke-width:4}.sv-ar{fill:var(--ac2)}.sv-ar2{fill:var(--ok)}.sv-sp{stroke:var(--bd);stroke-width:3}
+.jb{border:2px solid var(--ac);border-radius:14px;padding:8px 12px;background:var(--card);text-align:center;max-width:440px;margin:0 auto}.ja{text-align:center;padding:6px;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sv-g{transition:none}}
+</style>
+<p>Short forms like JSON and REST sound scary, but their <b>full forms</b> tell you what they really are.</p>
+<div class="scroll"><table><tr><th>Short</th><th>Full form</th><th>In plain words</th></tr>
+<tr><td><b>JSON</b></td><td>JavaScript Object Notation</td><td>A text format for writing data</td></tr>
+<tr><td><b>REST</b></td><td>REpresentational State Transfer</td><td>Rules for designing a server’s “menu”</td></tr>
+<tr><td>API</td><td>Application Programming Interface</td><td>The menu of what a server lets you ask for</td></tr>
+<tr><td>HTTP</td><td>HyperText Transfer Protocol</td><td>The language browsers and servers speak</td></tr>
+<tr><td>HTTPS</td><td>HyperText Transfer Protocol Secure</td><td>HTTP, but encrypted</td></tr>
+<tr><td>URL</td><td>Uniform Resource Locator</td><td>The address of a thing on a server</td></tr>
+<tr><td>CRUD</td><td>Create, Read, Update, Delete</td><td>The 4 basic things you do with data</td></tr>
+<tr><td>CORS</td><td>Cross-Origin Resource Sharing</td><td>Browser rule about which sites may read a server’s data</td></tr></table></div>
+<h3>🧩 JSON, word by word</h3>
+<div class="grid"><div class="card"><b>JavaScript</b><br>The way of writing was copied from JavaScript objects. But Python, Java, PHP and every other language can read it too.</div><div class="card"><b>Object</b><br>Data written as <b>key: value</b> pairs, like <code>"name": "Mochi"</code>.</div><div class="card"><b>Notation</b><br>Just a way of <b>writing things down</b> as plain text so any computer can understand.</div></div>
+<h3>🧩 REST, word by word</h3>
+<div class="grid"><div class="card"><b>REpresentational</b><br>You never get the real pet, you get a <b>representation</b> of it: a JSON description.</div><div class="card"><b>State</b><br>The <b>current condition</b> of the thing: its name, age and so on, right now.</div><div class="card"><b>Transfer</b><br>That snapshot is <b>moved</b> between server and client. GET brings it to you, POST/PUT sends one back.</div></div>
+<div class="note"><b>The main REST rules:</b> (1) everything is a <b>resource</b> with its own URL; (2) the <b>method</b> (GET, POST…) says what to do; (3) the server is <b>stateless</b>: it doesn’t remember you between requests, so <b>every request must carry everything the server needs</b>, like a waiter with no memory who needs your full order each time; (4) client and server are separate, so they can change independently.</div>
+
+<h3>🗺️ Diagram 1: what happens when you call fetch()</h3>
+<p>Press <b>Next step</b> to follow one request, from a button click all the way back to the screen.</p>
+<svg id="dg" viewBox="0 0 520 440" role="img" aria-label="Diagram: the browser sends a request to the server, the server asks the database, and a JSON response comes back" style="width:100%;max-width:560px;display:block;margin:auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="sv-ar"/></marker><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" class="sv-ar2"/></marker></defs>
+<g class="sv-g on" id="s-client"><rect class="sv-box" x="20" y="10" width="220" height="60" rx="14"/><text class="sv-t" x="130" y="36" text-anchor="middle">🖥️ CLIENT</text><text class="sv-s" x="130" y="55" text-anchor="middle">browser + your JavaScript</text></g>
+<g class="sv-g on" id="s-req"><line class="sv-ln" x1="80" y1="72" x2="80" y2="186" marker-end="url(#ah)"/><text class="sv-t" x="260" y="92">② REQUEST ⬇</text><text class="sv-code" x="260" y="112">GET /pets/1</text><text class="sv-code" x="260" y="130">Accept: application/json</text></g>
+<g class="sv-g on" id="s-res"><line class="sv-ln2" x1="180" y1="188" x2="180" y2="74" marker-end="url(#ah2)"/><text class="sv-t" x="260" y="156">⑥ RESPONSE ⬆</text><text class="sv-code" x="260" y="174">200 OK  +  JSON body:</text><text class="sv-code" x="260" y="192">{"id":1,"name":"Mochi"}</text></g>
+<g class="sv-g on" id="s-srv"><rect class="sv-box" x="20" y="190" width="220" height="60" rx="14"/><text class="sv-t" x="130" y="216" text-anchor="middle">🍳 SERVER  ③</text><text class="sv-s" x="130" y="235" text-anchor="middle">the REST API: verb + URL</text></g>
+<g class="sv-g on" id="s-q"><line class="sv-ln" x1="80" y1="252" x2="80" y2="366" marker-end="url(#ah)"/><text class="sv-t" x="260" y="276">④ QUERY ⬇</text><text class="sv-code" x="260" y="296">find the pet with id 1</text></g>
+<g class="sv-g on" id="s-d"><line class="sv-ln2" x1="180" y1="368" x2="180" y2="254" marker-end="url(#ah2)"/><text class="sv-t" x="260" y="336">⑤ DATA ⬆</text><text class="sv-code" x="260" y="356">row: Mochi, cat, age 3</text></g>
+<g class="sv-g on" id="s-db"><rect class="sv-box" x="20" y="370" width="220" height="60" rx="14"/><text class="sv-t" x="130" y="396" text-anchor="middle">🗄️ DATABASE</text><text class="sv-s" x="130" y="415" text-anchor="middle">where the pets are stored</text></g>
+</svg>
+<div class="row" style="justify-content:center"><button id="dgnext">▶ Next step</button><button id="dgreset" class="alt">↺ Reset</button></div>
+<div class="note" id="dgcap" aria-live="polite"></div>
+
+<h3>📜 Diagram 2: the journey of JSON</h3>
+<div class="jb">🧠 <b>JavaScript object</b> in your page<br><code>{ name: "Mochi", age: 3 }</code></div>
+<div class="ja">⬇ <code>JSON.stringify()</code>: “make it a string”</div>
+<div class="jb">📜 <b>JSON text</b><br><code>{"name":"Mochi","age":3}</code></div>
+<div class="ja">⬇ 📡 travels over the internet as <b>plain text</b> (the request body)</div>
+<div class="jb">📜 <b>JSON text arrives</b> at the server</div>
+<div class="ja">⬇ <code>JSON.parse()</code> (or the server language’s version): “understand the string”</div>
+<div class="jb">🍳 <b>Object</b> inside the server<br>(ready to save in the database)</div>
+<p>Coming back (GET) it’s the same trip in reverse: the server writes JSON text, it travels, and in your page <code>res.json()</code> parses it into an object for you.</p>
+
+<h3>🔧 Diagram 3: REST = one resource, four verbs</h3>
+<svg viewBox="0 0 520 330" role="img" aria-label="Diagram: one resource, /pets, connected to the four verbs GET, POST, PUT or PATCH, and DELETE" style="width:100%;max-width:560px;display:block;margin:auto">
+<line class="sv-ln" x1="110" y1="45" x2="260" y2="165"/><line class="sv-ln" x1="410" y1="45" x2="260" y2="165"/><line class="sv-ln" x1="110" y1="285" x2="260" y2="165"/><line class="sv-ln" x1="410" y1="285" x2="260" y2="165"/>
+<rect class="sv-box" x="10" y="10" width="200" height="70" rx="14"/><text class="sv-t" x="110" y="40" text-anchor="middle">📖 GET</text><text class="sv-s" x="110" y="62" text-anchor="middle">read it</text>
+<rect class="sv-box" x="310" y="10" width="200" height="70" rx="14"/><text class="sv-t" x="410" y="40" text-anchor="middle">➕ POST</text><text class="sv-s" x="410" y="62" text-anchor="middle">create a new one</text>
+<rect class="sv-box" x="10" y="250" width="200" height="70" rx="14"/><text class="sv-t" x="110" y="280" text-anchor="middle">✏️ PUT / PATCH</text><text class="sv-s" x="110" y="302" text-anchor="middle">update it</text>
+<rect class="sv-box" x="310" y="250" width="200" height="70" rx="14"/><text class="sv-t" x="410" y="280" text-anchor="middle">🗑️ DELETE</text><text class="sv-s" x="410" y="302" text-anchor="middle">remove it</text>
+<circle class="sv-box" cx="260" cy="165" r="62" style="stroke:var(--ac2)"/><text class="sv-t" x="260" y="160" text-anchor="middle">📦 /pets</text><text class="sv-s" x="260" y="182" text-anchor="middle">the resource</text>
+</svg>
+<p><code>/pets</code> = all pets, <code>/pets/1</code> = pet number 1. <b>The URL is the noun, the method is the verb.</b> Together they make a sentence, like <code>DELETE /pets/1</code> = “remove pet 1”.</p>
+<script>
+(function(){
+var STEPS=[['s-client'],['s-client','s-req'],['s-srv'],['s-srv','s-q','s-db'],['s-db','s-d','s-srv'],['s-srv','s-res','s-client'],['s-client']];
+var CAP=['You click a button and your JavaScript calls fetch("/pets/1"). The client is the one asking.','The browser sends a REQUEST over the internet: a method (GET), an address (/pets/1) and some headers. For POST it also carries a JSON body.','The server’s API receives it. Following REST rules it reads the verb + noun: GET + “pet 1” means “read pet number 1”.','The server asks its database for pet 1. The database is separate: your browser never touches it directly.','The database hands back the saved data for pet 1.','The server writes the answer as JSON text and sends a RESPONSE with a status code (200 OK means success).','Back in your page, res.json() turns the JSON text into a real JavaScript object and you show it on screen. 🎉'];
+var cur=-1;
+function show(i){var gs=document.querySelectorAll('#dg .sv-g');for(var k=0;k<gs.length;k++){gs[k].classList.toggle('on',i<0||STEPS[i].indexOf(gs[k].id)>-1);}
+document.getElementById('dgcap').textContent=i<0?'Press “Next step” to start.':'Step '+(i+1)+' of '+STEPS.length+': '+CAP[i];}
+document.getElementById('dgnext').onclick=function(){cur=(cur+1)%STEPS.length;show(cur);};
+document.getElementById('dgreset').onclick=function(){cur=-1;show(cur);};
+show(-1);
+})();
+</script></div>
+
+<div class="lesson" id="l1"><h2><span class="num">1</span>Big picture: clients, servers and APIs</h2>
+<p>When you open a site, your browser (the <b>client</b>) <b>asks</b> another computer (the <b>server</b>) for things: the page, pictures, your messages. The server <b>answers</b>. This ask-and-answer is called <b>request and response</b>.</p>
+<div class="card"><b>🍽️ Restaurant picture</b><br>• You (the page) = the <b>customer</b><br>• The server = the <b>kitchen</b> with all the food (data)<br>• <b>API</b> = the <b>menu</b>: the list of things you’re allowed to ask for and how to ask<br>• <b>fetch()</b> = the <b>waiter</b> who carries your request and brings the answer back<br>• <b>JSON</b> = the <b>language</b> written on the order slip, understood by both sides</div>
+<p>Your waiter takes time (the kitchen might be far away), so <code>fetch</code> is <b>asynchronous</b> and gives you a <b>Promise</b>. That’s why <code>async/await</code> shows up everywhere on this page.</p></div>
+
+<div class="lesson" id="l2"><h2><span class="num">2</span>Addresses: the anatomy of a URL</h2>
+<p>A <b>URL</b> is the address of something on a server. Type any URL and see it split into parts:</p>
+<div class="row"><input id="url" size="48" value="https://api.petshop.com:443/pets/1?color=black&amp;limit=5" aria-label="URL"><button id="bu">🎮 Split it</button></div>
+<div class="card"><div class="scroll"><table id="ut"></table></div></div>
+<dl><dt>Protocol</dt><dd><code>https</code>: the rules of conversation (the “s” means encrypted).</dd><dt>Host</dt><dd>Which server/kitchen.</dd><dt>Path</dt><dd>Which thing on that server, e.g. <code>/pets/1</code> = “pet number 1”.</dd><dt>Query string</dt><dd>Extra options after <code>?</code>, as <code>key=value</code> pairs joined with <code>&amp;</code>.</dd></dl></div>
+
+<div class="lesson" id="l3"><h2><span class="num">3</span>JSON: the language of data</h2>
+<p><b>JSON</b> (JavaScript Object Notation) is <b>plain text</b> that describes data. Computers send text over the internet, not live JavaScript objects, so objects get converted to JSON text and back.</p>
+<div class="two"><div><div class="good-t">✅ Valid JSON</div><pre>{
+  "name": "Mochi",
+  "age": 3,
+  "isCute": true,
+  "owner": null,
+  "tags": ["sleepy", "fluffy"]
+}</pre></div><div><div class="bad-t">❌ Not JSON (but fine in JS)</div><pre>{
+  name: 'Mochi',     // no quotes on key
+  'age': 3,          // single quotes
+  tags: ["a", "b",], // trailing comma
+  greet() {}         // functions
+}</pre></div></div>
+<p><b>JSON rules:</b> keys <i>and</i> text values use <b>"double quotes"</b>; no trailing commas; no comments; no functions or <code>undefined</code>. Allowed value types: text, number, true/false, null, array, object.</p>
+<h3>Two conversion tools</h3>
+<pre>const obj  = { name: "Mochi", age: 3 };
+const text = JSON.stringify(obj);   // object → JSON text:  '{"name":"Mochi","age":3}'
+const back = JSON.parse(text);      // JSON text → object:  { name: "Mochi", age: 3 }</pre>
+<div class="note tip">Easy memory: <b>stringify</b> = “make a string” (to send). <b>parse</b> = “understand the string” (after receiving).</div>
+<h3>🎮 JSON lab</h3>
+<textarea id="j" rows="4" aria-label="JSON text">{"name":"Mochi","age":3,"tags":["cute","sleepy"]}</textarea>
+<div class="row"><button id="jp">JSON.parse it</button><button id="jf" class="alt">Prettify</button><button id="js" class="alt">Stringify gotcha</button></div>
+<div class="card" id="jo">Edit the JSON above (try single quotes, or delete a bracket) and press a button.</div></div>
+
+<div class="lesson" id="l4"><h2><span class="num">4</span>REST: the menu rules</h2>
+<p><b>REST</b> is a popular set of conventions for designing APIs. Two ideas:</p>
+<p><b>1. URLs name “things” (nouns)</b>, called <b>resources</b>: <code>/pets</code> = all pets, <code>/pets/1</code> = pet 1.<br><b>2. The HTTP method says what to do (verb)</b>:</p>
+<div class="scroll"><table><tr><th>Method</th><th>Meaning</th><th>Example</th><th>Restaurant</th></tr>
+<tr><td>GET</td><td>Read</td><td><code>GET /pets/1</code></td><td>📖 Look at the menu</td></tr>
+<tr><td>POST</td><td>Create</td><td><code>POST /pets</code> + data</td><td>➕ New order</td></tr>
+<tr><td>PUT / PATCH</td><td>Update</td><td><code>PUT /pets/1</code> + data</td><td>✏️ Change my order</td></tr>
+<tr><td>DELETE</td><td>Remove</td><td><code>DELETE /pets/1</code></td><td>🗑️ Cancel order</td></tr></table></div>
+<p>Every response has a <b>status code</b>, a number saying how it went. Learn the first digit:</p>
+<div class="grid"><div class="card">✅ <b>2xx = success</b><br>200 OK, 201 Created</div><div class="card">↪️ <b>3xx = redirect</b><br>“Go look over there”</div><div class="card">🙋 <b>4xx = your fault</b><br>400 bad request, 404 not found</div><div class="card">💥 <b>5xx = server’s fault</b><br>500 server error</div></div></div>
+
+<div class="lesson" id="l5"><h2><span class="num">5</span>fetch(): sending the request</h2>
+<p>The recipe for a GET request has <b>4 steps</b>:</p>
+<pre>async function getPets() {
+  const res  = await fetch("/pets");        // 1. send request, wait for the RESPONSE
+  if (!res.ok) throw new Error(res.status); // 2. check it worked (status 200-299)
+  const data = await res.json();            // 3. read the body: JSON text → real object (also a promise!)
+  console.log(data);                        // 4. use it
+}</pre>
+<div class="note"><b>Why two awaits?</b> The first <code>await</code> returns when the response <i>starts</i> arriving (headers, status). <code>res.json()</code> then reads the body, which may take longer. So: two waits.</div>
+<p>To <b>send</b> data (POST) add an options object. You must convert your object with <code>JSON.stringify</code> and tell the server it’s JSON:</p>
+<pre>await fetch("/pets", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ name: "Pixel", type: "hamster" })
+});</pre>
+<h3>🎮 Pet Shop playground</h3>
+<p class="muted">A <b>pretend server</b> runs inside this page (published pages can’t call other sites). The code is what you’d write for a real API.</p>
+<div class="row" id="pre"></div>
+<div class="row"><select id="m" aria-label="Method"><option>GET</option><option>POST</option><option>DELETE</option><option>PUT</option></select><input id="u" value="/pets" size="18" aria-label="URL"><label><input type="checkbox" id="off"> 📡 Unplug the internet</label></div>
+<textarea id="b" rows="2" aria-label="Body JSON" placeholder="Body (JSON), used for POST"></textarea>
+<pre id="eq"></pre><div class="row"><button id="go">Send 🚀</button></div>
+<div class="card"><div id="tr" class="log"></div><div id="st" class="muted"></div><pre id="out">{ }</pre></div></div>
+
+<div class="lesson" id="l6"><h2><span class="num">6</span>When things go wrong</h2>
+<p>There are <b>two different kinds</b> of failure, and beginners mix them up:</p>
+<div class="two"><div class="card"><b>📡 Network failure</b><br>No internet, server down. <code>fetch</code> <b>rejects</b> (throws an error). Caught by <code>catch</code>.</div><div class="card"><b>🙈 Bad response</b><br>Server answered “404” or “500”. <code>fetch</code> still <b>succeeds</b>! You must check <code>res.ok</code> yourself.</div></div>
+<pre>async function safeGet(url) {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error("Server said " + res.status);
+    return await res.json();
+  } catch (err) {
+    console.log("Problem:", err.message);   // handles BOTH kinds
+  }
+}</pre>
+<p>🎮 In the playground above, press <b>“🐉 Wrong URL”</b> (bad response) and then tick <b>Unplug the internet</b> and Send (network failure). Compare the two messages.</p></div>
+
+<div class="lesson" id="l7"><h2><span class="num">7</span>Putting data on the page</h2>
+<p>Real apps fetch data, then <b>build HTML</b> from it. The pattern is: fetch → loop through the array → create elements → add to page.</p>
+<pre>const pets = await (await fetch("/pets")).json();   // a shortcut: await both at once
+const list = document.querySelector("#list");
+list.innerHTML = "";
+pets.forEach(function (pet) {
+  const li = document.createElement("li");
+  li.textContent = pet.name + " the " + pet.type;   // textContent is safe
+  list.appendChild(li);
+});</pre>
+<div class="row"><button id="bl">🎮 Load pets onto the page</button><button id="ba" class="alt">Add a random pet, then reload</button></div><ul id="list"><li>Nothing loaded yet</li></ul></div>
+
+<div class="lesson" id="l8"><h2><span class="num">8</span>Top 5 beginner mistakes</h2>
+<div class="card"><b>1. Forgetting <code>.json()</code></b><pre>const data = await fetch(url);          // ❌ that's the Response, not your data
+const data = await (await fetch(url)).json();  // ✅</pre></div>
+<div class="card"><b>2. Forgetting the second <code>await</code></b><pre>const data = res.json();        // ❌ a pending Promise
+const data = await res.json();  // ✅</pre></div>
+<div class="card"><b>3. Sending an object without <code>JSON.stringify</code></b><pre>body: { name: "Pixel" }                  // ❌ becomes "[object Object]"
+body: JSON.stringify({ name: "Pixel" })  // ✅</pre></div>
+<div class="card"><b>4. Forgetting the <code>Content-Type</code> header</b><p>Without <code>"Content-Type": "application/json"</code> many servers can’t read your body.</p></div>
+<div class="card"><b>5. Not checking <code>res.ok</code></b><p>A 404 does <i>not</i> throw by itself, so your code may try to use an error message as if it were data.</p></div>
+<div class="note"><b>Real APIs and CORS:</b> to try real data, use a free practice API such as <code>https://jsonplaceholder.typicode.com/posts/1</code> in your own HTML file (via a local server). If the browser says “blocked by CORS”, the server hasn’t allowed your site to read its data. That’s a server setting, not a bug in your code.</div></div>
+
+<div class="lesson" id="l9"><h2><span class="num">9</span>Practice ✍️</h2>
+<div class="card"><b>Exercise 1.</b> Write the JSON for a student with name “Asha”, age 19, and subjects “HTML” and “JS”.<details><summary>Show answer</summary><pre>{ "name": "Asha", "age": 19, "subjects": ["HTML", "JS"] }</pre></details></div>
+<div class="card"><b>Exercise 2.</b> Which method and URL would you use to <b>delete</b> pet number 7?<details><summary>Show answer</summary><code>DELETE /pets/7</code></details></div>
+<div class="card"><b>Exercise 3.</b> Fix the bug:<pre>async function load() {
+  const res = await fetch("/pets");
+  const pets = res.json();
+  console.log(pets[0].name);
+}</pre><details><summary>Show answer</summary>Missing <code>await</code> before <code>res.json()</code>, so <code>pets</code> is a pending Promise. Also good practice: check <code>res.ok</code> first.</details></div>
+<h3>🧠 Quick quiz</h3><div class="card" id="q1"></div><div class="card" id="q2"></div><div class="card" id="q3"></div></div>
+
+<div class="lesson" id="gl"><h2>📖 Glossary</h2><dl>
+<dt>Client / Server</dt><dd>The one asking (browser) / the one answering.</dd><dt>API</dt><dd>The menu of what a server lets you ask for.</dd><dt>Endpoint</dt><dd>One specific URL + method of an API, like <code>GET /pets</code>.</dd>
+<dt>Request / Response</dt><dd>What you send / what comes back.</dd><dt>HTTP method</dt><dd>GET, POST, PUT, PATCH, DELETE: the verb.</dd><dt>Status code</dt><dd>Number describing the outcome (200, 404, 500…).</dd>
+<dt>JSON</dt><dd>Text format for data. <code>JSON.stringify</code> makes it, <code>JSON.parse</code> reads it.</dd><dt>REST</dt><dd>Style of API: nouns in URLs, verbs as methods.</dd><dt>CORS</dt><dd>Browser safety rule about which sites may read a server’s data.</dd></dl></div>
+<script>
+const $=s=>document.querySelector(s);
+function quiz(el,q){el.innerHTML='';const p=document.createElement('p');p.innerHTML=q.q;el.appendChild(p);const r=document.createElement('div');r.className='row';const f=document.createElement('p');q.o.forEach((t,i)=>{const b=document.createElement('button');b.className='alt';b.textContent=t;b.onclick=()=>{f.className=i===q.a?'ok':'bad';f.textContent=(i===q.a?'🎉 Yes! ':'🤔 Not quite. ')+q.e};r.appendChild(b)});el.append(r,f)}
+
+$('#bu').onclick=()=>{const t=$('#ut');t.innerHTML='';try{const u=new URL($('#url').value);const rows=[['Protocol',u.protocol],['Host',u.hostname],['Port',u.port||'(default)'],['Path',u.pathname],['Query string',u.search||'(none)']];[...u.searchParams].forEach(([k,v])=>rows.push(['↳ option',k+' = '+v]));rows.forEach(r=>{const tr=document.createElement('tr');r.forEach((x,i)=>{const c=document.createElement(i?'td':'th');c.textContent=x;tr.appendChild(c)});t.appendChild(tr)})}catch(e){t.innerHTML='<tr><td>❌ That is not a full URL. Start with https://</td></tr>'}};$('#bu').click();
+$('#jp').onclick=()=>{const o=$('#jo');try{const v=JSON.parse($('#j').value);o.className='card ok';o.textContent='✅ Valid JSON! It became '+(Array.isArray(v)?'an array':'a '+typeof v)+(v&&typeof v==='object'?' with keys: '+Object.keys(v).join(', '):'')}catch(e){o.className='card bad';o.textContent='❌ '+e.message+'  → Check: double quotes? missing comma or bracket? trailing comma?'}};
+$('#jf').onclick=()=>{const o=$('#jo');try{o.className='card';o.innerHTML='';const p=document.createElement('pre');p.textContent=JSON.stringify(JSON.parse($('#j').value),null,2);o.appendChild(p)}catch(e){o.className='card bad';o.textContent='❌ Fix the JSON first: '+e.message}};
+$('#js').onclick=()=>{const o=$('#jo');o.className='card';o.textContent='JSON.stringify({a:1, f(){}, u:undefined}) gives '+JSON.stringify({a:1,f(){},u:undefined})+'. Functions and undefined vanish!'};
+const db=[{id:1,name:'Mochi',type:'cat'},{id:2,name:'Biscuit',type:'dog'}];let nextId=3;
+function fakeFetch(url,opts={}){return new Promise((res,rej)=>setTimeout(()=>{if($('#off').checked)return rej(new TypeError('Failed to fetch (no internet)'));const m=(opts.method||'GET').toUpperCase();let status=200,data;const mt=url.match(/^\/pets(?:\/(\d+))?$/);
+if(!mt){status=404;data={error:'Route not found'}}else{const id=mt[1]&&+mt[1];
+if(m==='GET'&&!id)data=db;
+else if(m==='GET'){data=db.find(p=>p.id===id);if(!data){status=404;data={error:'No such pet'}}}
+else if(m==='POST'&&!id){try{const b=JSON.parse(opts.body);b.id=nextId++;db.push(b);data=b;status=201}catch(e){status=400;data={error:'Body is not valid JSON'}}}
+else if(m==='DELETE'&&id){const i=db.findIndex(p=>p.id===id);if(i<0){status=404;data={error:'No such pet'}}else{db.splice(i,1);data={deleted:id}}}
+else{status=405;data={error:'Method not allowed'}}}
+res({ok:status<400,status,json:()=>Promise.resolve(JSON.parse(JSON.stringify(data)))})},600))}
+function eq(){const m=$('#m').value,u=$('#u').value,b=$('#b').value.trim().replace(/\n/g,' ');$('#eq').textContent="const res = await fetch('"+u+"', {\n  method: '"+m+"'"+(m!=='GET'&&b?",\n  headers: {'Content-Type': 'application/json'},\n  body: '"+b+"'":'')+"\n});\nconst data = await res.json();"}
+const P={'📖 List pets':['GET','/pets',''],'🔎 Get pet 1':['GET','/pets/1',''],'➕ Add a pet':['POST','/pets','{"name":"Pixel","type":"hamster"}'],'🗑️ Delete pet 2':['DELETE','/pets/2',''],'🐉 Wrong URL':['GET','/dragons','']};
+Object.entries(P).forEach(([k,v])=>{const b=document.createElement('button');b.className='alt';b.textContent=k;b.onclick=()=>{$('#m').value=v[0];$('#u').value=v[1];$('#b').value=v[2];eq()};$('#pre').appendChild(b)});
+['m','u','b'].forEach(i=>$('#'+i).oninput=eq);eq();
+const tr=t=>{const d=document.createElement('div');d.textContent=t;$('#tr').appendChild(d)};
+$('#go').onclick=async()=>{const m=$('#m').value,b=$('#b').value;$('#tr').innerHTML='';$('#st').textContent='';$('#out').textContent='';tr('1️⃣ Request sent… waiting ⏳');
+try{const res=await fakeFetch($('#u').value.trim(),{method:m,headers:{'Content-Type':'application/json'},body:m==='GET'?undefined:b});tr('2️⃣ Response arrived. Status '+res.status+', res.ok = '+res.ok);const data=await res.json();tr('3️⃣ res.json() converted the body into a JS object');
+$('#st').textContent=res.status+(res.ok?' OK ✅':' Problem ❌ (fetch did NOT throw, you must check res.ok)');$('#st').className=res.ok?'ok':'bad';$('#out').textContent=JSON.stringify(data,null,2)}
+catch(e){tr('💥 fetch rejected → goes to catch');$('#st').textContent='Network error: '+e.message;$('#st').className='bad'}};
+async function loadPets(){const pets=await(await fakeFetch('/pets')).json();const l=$('#list');l.innerHTML='';if(!pets.length)l.innerHTML='<li>No pets left 😢</li>';pets.forEach(p=>{const li=document.createElement('li');li.textContent=p.name+' the '+p.type;l.appendChild(li)})}
+$('#bl').onclick=()=>{$('#off').checked=false;loadPets()};
+$('#ba').onclick=async()=>{$('#off').checked=false;const n=['Pixel','Nori','Taco','Zuzu'][Math.floor(Math.random()*4)],t=['cat','dog','hamster','parrot'][Math.floor(Math.random()*4)];await fakeFetch('/pets',{method:'POST',body:JSON.stringify({name:n,type:t})});loadPets()};
+quiz($('#q1'),{q:'<b>Q1.</b> The server replies with status <b>404</b>. What does <code>await fetch(url)</code> do?',o:['Throws an error automatically','Succeeds, but res.ok is false','Returns the data you wanted'],a:1,e:'fetch only rejects on network failure. Check res.ok yourself.'});
+quiz($('#q2'),{q:'<b>Q2.</b> Which is valid JSON?',o:['{ name: "Mochi" }',"{ 'name': 'Mochi' }",'{ "name": "Mochi" }'],a:2,e:'JSON needs double quotes around keys and text values.'});
+quiz($('#q3'),{q:'<b>Q3.</b> Which REST request creates a new pet?',o:['GET /pets','POST /pets','DELETE /pets'],a:1,e:'POST = create, sending the new pet’s data in the body.'});
+</script><p class="ft">Made for beginners 💜 Do the lessons in order and press every 🎮 button.</p>
+</main></body></html>
